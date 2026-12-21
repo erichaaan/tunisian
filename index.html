@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#1b5fa8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="チュニジア語">
+<title>ワークショップのためのチュニジア語</title>
+<meta name="claude:search" content="A phrase trainer for Tunisian Arabic (Derja) written in Latin letters (Arabizi), with Japanese explanations and French hints. Each phrase shows a katakana reading guide. Learners study phrases by scene, practise sentence patterns such as may I, must, can, want to and let us, ask a hundred small-talk questions, look up verb conjugations in four tenses with a quiz, learn basic adjectives, answer questions people commonly ask a visitor, practise with daily flashcards that come back when forgotten, and open a large-print cheat sheet to use while teaching a class. White and Mediterranean blue with soft pink accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#0f1a2b);--card:light-dark(#ffffff,#16253b);--ink:light-dark(#18233a,#eef2f8);--soft:light-dark(#5a6478,#a9b6ca);
+--blue:light-dark(#1b5fa8,#7fb3ee);--blueBg:light-dark(#1b5fa8,#173a66);--pink:light-dark(#e2577f,#f39ab4);--pinkBg:light-dark(#fde8ee,#3a2232);--line:light-dark(#e3e6ec,#2a3c57);--ok:light-dark(#2f7a4f,#7ed3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Klee One","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+.ar{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;letter-spacing:.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+header{background:var(--blueBg);color:#fff;padding:20px 16px 0}
+.wrap{max-width:900px;margin:0 auto}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.1;margin:0 0 6px;font-weight:600}
+.sub{margin:0 0 16px;opacity:.9}
+.door{width:clamp(90px,22vw,150px);display:block}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:8px}
+nav button{flex:none;background:none;border:0;color:#fff;opacity:.8;padding:12px 14px;min-height:44px;border-radius:12px 12px 0 0}
+nav button[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1;font-weight:600}
+main{padding:20px 16px 48px}
+h2{font-size:24px;margin:8px 0 12px;line-height:1.2}
+.today{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:12px}
+.big{font-size:44px;line-height:1;color:var(--blue);font-weight:600}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:12px 22px;min-height:48px;font-weight:600}
+.btn.pink{background:var(--pink)}
+.btn.ghost{background:none;color:var(--blue);border:2px solid var(--blue)}
+.btn:disabled{opacity:.45;cursor:default}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:20px}
+.unit{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:start;display:grid;gap:6px;min-height:44px}
+.unit b{font-size:19px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pink)}
+.small{font-size:14px;color:var(--soft)}
+.ph{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+.ph .ar{font-size:22px;font-weight:700;color:var(--blue)}
+.ph .fr{font-size:15px;color:var(--soft)}
+.ph .note{grid-column:1/-1;font-size:15px;background:var(--pinkBg);border-radius:10px;padding:6px 10px}
+.ph .ans{grid-column:1/-1;border-inline-start:4px solid var(--pink);padding:4px 10px}.ph .ans .ar{font-size:20px;color:var(--pink)}
+.spk{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:var(--pinkBg);font-size:20px;vertical-align:middle;margin-inline-start:6px;flex:none}
+.spk.on{background:var(--pink)}.spk.mic.rec{background:#d33;color:#fff}.spk[hidden]{display:none}
+.recbox{display:inline-flex;gap:0}
+.pr{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;background:var(--pinkBg);border-radius:14px;padding:8px 12px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px}
+.chips button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.chips.t button[aria-pressed=true]{background:var(--pink);border-color:var(--pink)}
+.vt{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden}
+.vt td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+.vt td.ar{font-size:20px;font-weight:700;color:var(--blue)}
+.kana{font-size:14px;color:var(--soft);font-weight:400;font-family:'Klee One',sans-serif;letter-spacing:.02em}
+.card .kana{font-size:17px}
+.chk{display:flex;align-items:center;gap:6px;font-size:14px;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:44px;align-self:start;white-space:nowrap}
+.chk[aria-pressed=true]{border-color:var(--ok);color:var(--ok);font-weight:600}
+.back{background:none;border:0;color:var(--blue);padding:10px 0;min-height:44px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px 20px;text-align:center;display:grid;gap:14px;min-height:340px;align-content:center}
+.card .q{font-size:26px}
+.card .a{font-size:clamp(30px,8vw,44px);font-weight:700;color:var(--blue);line-height:1.2}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.prog{font-size:14px;color:var(--soft);text-align:center;margin-bottom:8px}
+.sheet h3{margin:24px 0 8px;font-size:20px;color:var(--pink)}
+.sheet .line{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.sheet .line .ar{font-size:26px;font-weight:700;color:var(--blue)}
+.guide{display:grid;gap:10px}
+.g{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}
+.g .ar{font-size:36px;font-weight:700;color:var(--blue);text-align:center}
+.notice{background:var(--pinkBg);border-radius:14px;padding:12px 16px;font-size:15px;margin-top:20px}
+.status{font-size:13px;color:var(--soft);margin-top:24px;text-align:center}
+@media(max-width:600px){.sheet .line{grid-template-columns:1fr;gap:0}.ph{grid-template-columns:1fr}.chk{justify-self:start}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>ワークショップのための<br>チュニジア語</h1>
+        <p class="sub">Derja（デルジャ）をローマ字で。フランス語のヒントつき。</p>
+      </div>
+      <svg class="door" viewBox="0 0 120 150" aria-hidden="true">
+        <path d="M14 150V62a46 46 0 0 1 92 0v88z" fill="#fff"/>
+        <path d="M24 150V64a36 36 0 0 1 72 0v86z" fill="#2a7fd4"/>
+        <g fill="#fff" opacity=".9"><circle cx="44" cy="80" r="2.4"/><circle cx="60" cy="72" r="2.4"/><circle cx="76" cy="80" r="2.4"/><circle cx="44" cy="100" r="2.4"/><circle cx="76" cy="100" r="2.4"/><circle cx="44" cy="120" r="2.4"/><circle cx="76" cy="120" r="2.4"/><circle cx="60" cy="96" r="2.4"/><circle cx="60" cy="120" r="2.4"/></g>
+        <path d="M60 64v86" stroke="#1b5fa8" stroke-width="2"/>
+        <g fill="#f6a9bf"><circle cx="100" cy="22" r="7"/><circle cx="112" cy="36" r="6"/><circle cx="94" cy="40" r="5"/></g>
+        <g fill="#e2577f"><circle cx="100" cy="22" r="2"/><circle cx="112" cy="36" r="1.8"/><circle cx="94" cy="40" r="1.6"/></g>
+      </svg>
+    </div>
+    <nav aria-label="メニュー">
+      <button data-v="home">今日</button>
+      <button data-v="units">場面別</button>
+      <button data-v="sheet">本番カンペ</button>
+      <button data-v="verbs">動詞</button>
+      <button data-v="guide">文字と発音</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="app" aria-live="polite"></main>
+<p class="status wrap" id="status">進み具合はこの端末に保存されます。</p>
+
+<script>
+{
+// ---------- Content ----------
+// tn = Derja in Arabizi, ja = meaning, fr = French hint, n = note (optional)
+// All phrases still need a check by a native Tunisian speaker.
+const UNITS = [
+ {id:"hello",title:"あいさつ・自己紹介",desc:"最初の5分で使う言葉",items:[
+  ["Aslema!","こんにちは！","Salut / Bonjour","いちばん基本のあいさつ。時間を問わず使えます。"],
+  ["Ahla bikom!","ようこそ！ / みなさん、こんにちは","Bienvenue / Salut tout le monde","1人に言うときは Ahla bik。"],
+  ["Mar7ba bikom","ようこそいらっしゃいました","Soyez les bienvenus"],
+  ["Sbe7 el 5ir","おはようございます","Bonjour (le matin)","返事は Sbe7 ennour。"],
+  ["Chniya a7walkom?","みなさん、お元気ですか？","Comment allez-vous ?","1人に聞くときは Chniya a7welek?"],
+  ["Labes, el 7amdoulillah","元気です、おかげさまで","Ça va, Dieu merci"],
+  ["Esmi Eri","私の名前はエリです","Je m'appelle Eri"],
+  ["Ena yabaniya","私は日本人（女性）です","Je suis japonaise","Ena = 私。男性なら yabani。"],
+  ["Ena nat3allem tounsi","チュニジア語を勉強中です","J'apprends le tunisien","これを言うと、みんな優しくなります。"],
+  ["Far7ana barcha elli na3mel m3akom atelier yabani","日本のワークショップができて嬉しいです","Je suis très contente de faire un atelier japonais avec vous","始まりのあいさつに。far7ana = 嬉しい（女性形）、elli = 〜ということ、m3akom = みなさんと。"],
+  ["Far7t barcha elli 3malt m3akom atelier yabani","日本のワークショップができて嬉しかったです","J'étais très contente de faire cet atelier japonais avec vous","終わりのあいさつに。far7t = 嬉しかった。"],
+  ["Far7ana barcha elli nchoufkom lyoum","今日みなさんに会えて嬉しいです","Je suis très contente de vous voir aujourd'hui","nchoufkom = みなさんに会う。"],
+  ["Far7t barcha elli chiftkom","みなさんに会えて嬉しかったです","J'étais très contente de vous voir","別れぎわに。chiftkom = みなさんに会った。"],
+  ["Chesmek?","お名前は？","Comment tu t'appelles ?"],
+  ["Metcharfin","はじめまして","Enchanté(e)"],
+  ["Bislema","さようなら","Au revoir"]
+ ]},
+ {id:"me",title:"よく聞かれる質問",desc:"聞き取って、答える",qa:true,items:[
+  ["Enti yabaniya?","あなたは日本人？","Tu es japonaise ?","","Ey, ena yabaniya","はい、日本人です（Ey = はい）"],
+  ["Enti chinwiya?","中国人？","Tu es chinoise ?","アジアの人はまずこう聞かれがちです。","La, ena yabaniya","いいえ、日本人です（La = いいえ）"],
+  ["Enti mel Japon?","日本から来たの？","Tu viens du Japon ?","Jeya mel Japon? と聞かれることも。","Ey, ena mel Japon","はい、日本から来ました"],
+  ["Tefhem tounsi?","チュニジア語わかる？","Tu comprends le tunisien ?","Ta3ref tounsi? と聞かれることも。","Chwaya! Ena nat3allem","少しだけ！勉強中です"],
+  ["Toskon hna?","ここに住んでるの？","Tu habites ici ?","Enti 9a3da hna? とも。","La, noskon fi Tchéquie","いいえ、チェコに住んでいます（住んでいる国に合わせて変えてください）"],
+  ["3lech jit l Tounes?","何でチュニジアに来たの？","Pourquoi tu es venue en Tunisie ?","","Jit bech nwarrikom ethaqafa el yabaniya","日本の文化を紹介しに来ました"],
+  ["3lech jit l Tounes?", "何でチュニジアに来たの？（冗談で答える）", "Pourquoi tu es venue en Tunisie ? (réponse pour rire)", "笑いながら答えると盛り上がります。", "Mektoub! Hhh", "運命！笑"],
+  ["T7eb Tounes?","チュニジアは好き？","Tu aimes la Tunisie ?","","Ey, n7eb Tounes barcha!","はい、チュニジアが大好き！"],
+  ["9addech men marra jit l Tounes?","チュニジアは何回目？","C'est ta combien-tième fois en Tunisie ?","marra = 回（fois）。","Hedhi awwel marra","今回が初めてです（2回目なら thani marra）"],
+  ["Wa9tech jit?","いつ来たの？","Tu es arrivée quand ?","wa9tech = いつ（quand）。","Jit el jem3a elli fetet","先週来ました（jem3a = 週、elli fetet = 過ぎた）"],
+  ["Wa9tech terja3?","いつ帰るの？","Tu rentres quand ?","","Narja3 el jem3a ejjeya","来週帰ります（ejjeya = 次の）"],
+  ["Win mchit fi Tounes?","チュニジアのどこに行った？","Tu es allée où en Tunisie ?","mchit = 行った。Cap Angela はビゼルト（Bnzart）の近く。Ras Ben Sakka とも呼ばれます。","Mchit l Cap Angela fi Bnzart, a9sa chmel Afri9ya!","ビゼルトのカップ・アンジェラ、アフリカ最北端に行きました！（a9sa chmel = いちばん北）"],
+  ["T7eb el mekla ettounsiya?","チュニジア料理は好き？","Tu aimes la cuisine tunisienne ?","mekla = 料理・食べ物。料理も言いたければ el kosksi（クスクス）を w（と）でつなげます。","Ey! N7eb barcha ettey bel bondo9!","はい！松の実入りのお茶が大好き！（tey = お茶、bondo9 = 松の実）"],
+  ["Bech terja3 l Tounes marra o5ra?","またチュニジアに来る？","Tu vas revenir en Tunisie ?","marra o5ra = もう一度（encore une fois）。","Ey, inchallah!","はい、ぜひ！（inchallah = きっと／そうなりますように）"],
+  ["Chnowa ra2yek fi Tounes?","チュニジアについてどう思う？","Tu penses quoi de la Tunisie ?","ra2y = 意見（avis）。","Tounes behya barcha!","チュニジアはとても素敵！"],
+  ["Chnowa ra2yek fi ettwensa?","チュニジア人についてどう思う？","Tu penses quoi des Tunisiens ?","ettwensa = チュニジアの人たち。","Ettwensa nes behya w karmin barcha","チュニジアの人はとてもいい人で、もてなし上手です（nes = 人々、karmin = 気前がいい）"],
+  ["Jeya l Tounes l 5edma walla tetfassa7?","チュニジアには仕事で来たの？旅行？","Tu es venue pour le travail ou en vacances ?","5edma = 仕事、walla = それとも（ou）、tetfassa7 = 遊び・旅行する。","Jit l 5edma, na3mel atelier!","仕事です、ワークショップをしに来ました！（ワークショップはフランス語の atelier が通じます）"]
+ ]},
+ {id:"talk",title:"スモールトーク",desc:"聞かれて答える・自分からも聞く",qa:true,items:[
+  ["Kifech fet nharek?","今日はどうだった？","Comment s'est passée ta journée ?","nhar = 日。自分から聞いてもOK。答えた後に W enti?（あなたは？）と返すと会話が続きます。","Fet behi, el 7amdoulillah! W enti?","よかったよ、おかげさまで！あなたは？"],
+  ["Chnowa bech ta3mel ba3d el 5edma?","仕事の後、何するの？","Tu vas faire quoi après le travail ?","bech = 〜するつもり、ba3d = 後で（après）。","Bech nochrob tey bel bondo9 w nerta7","松の実のお茶を飲んで、休みます（nerta7 = 休む）"],
+  ["Bon courage fil 5edma!","仕事頑張って！","Bon courage pour le travail !","チュニジアではフランス語の Bon courage がそのまま使われます。自分から言ってもOK。","Merci, w enti zeda!","ありがとう、あなたもね！（zeda = も）"],
+  ["Bon courage fil imti7an!","テスト頑張ってね！","Bon courage pour l'examen !","imti7an = 試験。自分から言ってもOK。","Merci barcha!","本当にありがとう！"],
+  ["Bon courage fil 9raya!","勉強頑張ってね！","Bon courage pour les études !","9raya = 勉強。自分から言ってもOK。","Merci, ya3tik essa7a!","ありがとう！"],
+  ["Tmatta3!","楽しんでね！","Profite bien ! / Amuse-toi bien !","休みや旅行に出かける人に。自分から言ってもOK。","Ya3tik essa7a!","ありがとう！"],
+  ["Mriguel lyoum?","今日は機嫌いい？","Ça va bien aujourd'hui ?","mriguel = 絶好調・いい感じ、lyoum = 今日。","Ey, mriguel!","うん、絶好調！"],
+  ["Chniya el moral lyoum?","今日の気分はどう？","Comment va le moral aujourd'hui ?","moral はフランス語の「気分・気持ち」。チュニジアでよく使います。","El moral fel 3ali!","気分は最高！（fel 3ali = 高いところに）"],
+  ["Kifech sa7tek lyoum?","今日の体調はどう？","Comment va ta santé aujourd'hui ?","sa7a = 健康。","Labes, el 7amdoulillah","元気です、おかげさまで"]
+ ]},
+ {id:"routine",title:"毎日のルーティーン",desc:"起きる・教える・食べる・寝る",items:[
+  ["Lyoum fa9t fi sette w nos", "今日は6時半に起きたよ", "Aujourd'hui je me suis levée à six heures et demie", "fa9t = 起きた、fi ＋ 数字 = 〜時に、w nos = 半。"],
+  ["Kol nhar nfi9 fi sette", "毎日6時に起きます", "Je me lève à six heures tous les jours", "nfi9 = （私が）起きる。"],
+  ["Nochrob 9ahwa fil sbe7", "朝はコーヒーを飲みます", "Je bois un café le matin", ""],
+  ["Bech n9arri seb3a dorous lyoum", "今日は7レッスン教えるよ", "Aujourd'hui je vais donner sept cours", "n9arri = 教える、dars = レッスン（複数 dorous）。"],
+  ["N9arri el yabani", "日本語を教えています", "J'enseigne le japonais", "自己紹介にも使えます。"],
+  ["Bech nefter m3a s7abti", "お昼ごはんは友達と食べるよ", "Je vais déjeuner avec une amie", "ftour = 昼ごはん、s7abti = 女友達（男友達・友達たちは s7abi）。"],
+  ["Lyoum 3andi barcha 5edma", "今日は仕事がたくさんある", "Aujourd'hui j'ai beaucoup de travail", ""],
+  ["Nrawa7 lel dar fil 5amsa", "5時に家に帰ります", "Je rentre à la maison à cinq heures", "nrawa7 = 家に帰る。"],
+  ["Nat3achcha fil thmanya", "8時に夕ごはんを食べます", "Je dîne à huit heures", "3cha = 夕ごはん。"],
+  ["Nor9od fil 7dach", "11時に寝ます", "Je me couche à onze heures", "nor9od = 寝る、7dach = 11。"],
+  ["Ghodwa 3andi 3otla", "明日は休みです", "Demain je suis en congé", "3otla = 休み。"],
+  ["w nos · w rob3 · ghir rob3", "〜時半・〜時15分・〜時15分前", "et demie · et quart · moins le quart", "例: sette w nos（6時半）、sab3a w rob3（7時15分）、thmanya ghir rob3（8時15分前）。"],
+  ["7dach · tna3ch", "11・12", "onze · douze", "時刻でよく使います。1〜10 は「数字」の場面に。"],
+  ["Lyoum fa9t fi sette w nos, bech n9arri seb3a dorous, w bech nefter m3a s7abti", "今日は6時半に起きて、7レッスン教えて、お昼は友達と食べるよ", "Aujourd'hui je me suis levée à 6h30, je vais donner sept cours et déjeuner avec une amie", "続けて言う練習に。区切りながらゆっくりでOK。"],
+  ["Wa9tech tfi9 3ada?", "ふだん何時に起きるの？", "Tu te lèves à quelle heure d'habitude ?", "相手に聞くときに。3ada = ふだん。"]
+ ]},
+ {id:"time",title:"時の言葉",desc:"昨日・明日・先週・来週など",items:[
+  ["awwel el bera7", "おととい", "avant-hier", "例: awwel el bera7 jit l Tounes（おとといチュニジアに来た）"],
+  ["el bera7", "昨日", "hier", "例: el bera7 mchit lel souk（昨日市場に行った）"],
+  ["lyoum", "今日", "aujourd'hui", ""],
+  ["ghodwa", "明日", "demain", "例: Nchoufek ghodwa!（また明日ね！）"],
+  ["ba3d ghodwa", "明後日", "après-demain", "ba3d = 〜の後。"],
+  ["el jem3a elli fetet", "先週", "la semaine dernière", "jem3a = 週、elli fetet = 過ぎた。"],
+  ["el jem3a hedhi", "今週", "cette semaine", "hedhi = この。"],
+  ["el jem3a ejjeya", "来週", "la semaine prochaine", "ejjeya = 次の。"],
+  ["el chhar elli fet", "先月", "le mois dernier", "chhar = 月。"],
+  ["el chhar hedha", "今月", "ce mois-ci", ""],
+  ["el chhar ejjey", "来月", "le mois prochain", ""],
+  ["el 3am elli fet", "去年", "l'année dernière", "3am = 年。"],
+  ["el 3am hedha", "今年", "cette année", ""],
+  ["el 3am ejjey", "来年", "l'année prochaine", ""],
+  ["tawa", "今", "maintenant", "とてもよく使います。例: 3andek wa9t tawa?（今、時間ある？）"],
+  ["taw taw", "今すぐ", "tout de suite", "2回くり返すと「今すぐ」。例: Nji taw taw!（今すぐ行くね！）"],
+  ["mel chwaya", "さっき", "tout à l'heure", "直訳「少し前から」。例: Klit mel chwaya（さっき食べた）"],
+  ["el marra ejjeya", "今度（次の機会に）", "la prochaine fois", "marra = 回。例: El marra ejjeya nji m3akom（今度みんなと一緒に行くね）"],
+  ["Marra o5ra!", "また今度ね！", "Une autre fois !", "誘いを断るときや、また会うときに。o5ra = 別の。"],
+  ["Ken fama forsa", "機会があったら", "Si j'ai l'occasion", "ken = もし、fama = ある、forsa = 機会（フランス語の occasion）。例: Ken fama forsa, nerja3 l Tounes（機会があったら、またチュニジアに来るね）"],
+  ["Ken fama forsa, nerja3 l Tounes", "機会があったら、またチュニジアに来るね", "Si j'ai l'occasion, je reviendrai en Tunisie", "nerja3 = 戻ってくる。"],
+  ["ba3d", "後で", "après / plus tard", ""],
+  ["kol nhar", "毎日", "tous les jours", "kol = 毎〜・全部。"],
+  ["kol jem3a", "毎週", "chaque semaine", "例: kol jem3a n9arri fil Marsa（毎週マルサで教える）"],
+  ["kol chhar", "毎月", "chaque mois", "例: kol chhar nemchi l Tounes（毎月チュニスに行く）"],
+  ["kol 3am", "毎年", "chaque année", "例: kol 3am nji l Tounes（毎年チュニジアに来る）"],
+  ["kol sbe7 · kol lila", "毎朝・毎晩", "chaque matin · chaque soir", ""],
+  ["el sbe7 · el dhohr · el 3chiya · el lil", "朝・昼・夕方・夜", "le matin · midi · l'après-midi · la nuit", ""],
+  ["ithnin · thletha · erb3a · 5mis · jem3a · sebt · a7ad", "月・火・水・木・金・土・日", "lundi … dimanche", "「〜曜日に」は nhar el ＋ 曜日（例: nhar el a7ad = 日曜日に）。jem3a は「金曜日」と「週」の両方の意味。"]
+ ]},
+ {id:"later",title:"またね・誘う",desc:"楽しかった・楽しみ・別れぎわ・誘う",items:[
+  ["Nchoufek ba3d!","また後でね！","À plus tard !","nchoufek = あなたに会う（直訳「あなたを見る」）、ba3d = 後で。みんなには Nchoufkom ba3d!"],
+  ["Nchoufek ghodwa!","また明日ね！","À demain !","ghodwa = 明日。"],
+  ["Nji ba3d","後で来るね","Je reviens plus tard","nji = 来る。"],
+  ["Netla9aw ba3d","後で会おうね","On se voit plus tard","netla9aw = （私たちが）会う。"],
+  ["Inchallah netla9aw marra o5ra!","また会おうね！","J'espère qu'on se reverra !","別れのときにぴったり。"],
+  ["3andek wa9t lyoum?","今日、時間ある？","Tu as du temps aujourd'hui ?","3andek = あなたは持っている、wa9t = 時間。"],
+  ["3andek wa9t tawa?","今、時間ある？","Tu as du temps maintenant ?","tawa = 今。とてもよく使います。"],
+  ["Najjem nkallmek tawa?","今、電話してもいい？","Je peux t'appeler maintenant ?","najjem = 〜できる、nkallmek = あなたに電話する。"],
+  ["Metchawka barcha!", "楽しみにしてるね！", "J'ai hâte !", "metchawka = 楽しみ・待ち遠しい（女性形。男性は metchawek）。"],
+  ["Metchawka lel atelier ejjey!", "次のワークショップ、楽しみにしてるね！", "J'ai hâte au prochain atelier !", "lel = 〜に（〜を）、ejjey = 次の。"],
+  ["Nestanna fikom!", "みんなを待ってるね！", "Je vous attends !", "1人なら Nestanna fik!"],
+  ["Lyoum kan behi barcha!", "今日はすごく楽しかった！", "C'était super aujourd'hui !", "kan = 〜だった。"],
+  ["Dh7akna barcha!", "たくさん笑ったね！", "On a beaucoup ri !", "dh7akna = 私たちは笑った。"],
+  ["Ya3tikom essa7a 3al jaw!", "楽しい時間をありがとう！", "Merci pour la bonne ambiance !", "jaw = 雰囲気・楽しい空気（ambiance）。"],
+  ["Bech twa7chouni!", "みんなに会えなくなるとさみしいな", "Vous allez me manquer !", "直訳「あなたたちが恋しくなる」。別れぎわに。"],
+  ["N3awnek?","手伝おうか？","Je t'aide ?","n3awnek = （私が）あなたを手伝う。ワークショップでも使えます。"],
+  ["Tnajjem t3awenni?","手伝ってもらえる？","Tu peux m'aider ?","tnajjem = あなたは〜できる、t3awenni = 私を手伝う。"]
+ ]},
+ {id:"conv",title:"会話練習",desc:"動詞と形容詞を使ったやりとり",qa:true,items:[
+  ["Chnowa 3malt el bera7?","昨日、何をした？","Tu as fait quoi hier ?","el bera7 = 昨日。3malt = （あなたが）した。","Mchit l souk w klit brik","市場に行って、ブリックを食べた（souk = 市場）"],
+  ["Chnowa 9a3da ta3mel?","（女性に）今、何してるの？","Tu fais quoi en ce moment ?","9a3da ＋ 今の形 = 〜している。男性には 9a3ed。","9a3da nat3allem tounsi","チュニジア語を勉強しているところ"],
+  ["Chnowa bech ta3mel ghodwa?","明日、何するの？","Tu vas faire quoi demain ?","bech ＋ 今の形 = 〜するつもり。","Bech na3mel atelier mta3 omamori","お守りのワークショップをします"],
+  ["Win mechya?","（女性に）どこに行くの？","Tu vas où ?","mechya = 行くところ（男性には mechi）。","Mechya l souk","市場に行くところ"],
+  ["Chrabt tey?","お茶、飲んだ？","Tu as bu du thé ?","","Ey, chrabt tey bel bondo9","うん、松の実のお茶を飲んだ"],
+  ["El kosksi bnin?","クスクス、おいしい？","Le couscous est bon ?","bnin = おいしい。","Ey, bnin barcha!","うん、すごくおいしい！"],
+  ["Lyoum s5oun barcha, sa7?","今日はすごく暑いね？","Il fait très chaud aujourd'hui, hein ?","sa7 = でしょ？（n'est-ce pas）","Ey, s5oun barcha!","うん、すごく暑い！"],
+  ["Ta3bana?","（女性に）疲れた？","Tu es fatiguée ?","男性には ta3ban。","Chwaya, ama far7ana!","少し。でも嬉しい！（ama = でも）"],
+  ["Te7ki tounsi?","チュニジア語、話せる？","Tu parles tunisien ?","te7ki = （あなたが）話す。","Ey, chwaya. Nat3allem kol nhar.","うん、少し。毎日勉強してる（kol nhar = 毎日）"],
+  ["Tounsi sa3ib?","チュニジア語は難しい？","Le tunisien est difficile ?","","Chwaya sa3ib, ama n7ebbou!","ちょっと難しいけど、大好き！"]
+ ]},
+ {id:"ask-fam",title:"聞いてみよう：家族",desc:"家族のこと",ask:true,items:[
+  ["3andek 5out?", "兄弟姉妹はいる？", "Tu as des frères et sœurs ?", "5out = 兄弟姉妹。", "Ey, 3andi 5ou w o5t", "うん、兄と姉が1人ずつ（5ou = 兄弟、o5t = 姉妹）"],
+  ["3andek sghar?", "子どもはいる？", "Tu as des enfants ?", "sghar = 子どもたち。", "Ey, 3andi wa7ed", "うん、1人いる"],
+  ["Win yeskno 3aieltek?", "家族はどこに住んでるの？", "Ta famille habite où ?", "3ayla = 家族。", "Fi Tounes el 3asma", "チュニス（首都）に"],
+  ["Kifech a7wel el 3ayla?", "ご家族は元気？", "Comment va la famille ?", "とても丁寧で喜ばれる質問です。", "Labes, el 7amdoulillah", "元気です、おかげさまで"],
+  ["Ommek ttayeb bnin?", "お母さんは料理上手？", "Ta mère cuisine bien ?", "omm = 母、ttayeb = 料理する。", "Ey, ta3mel kosksi bnin barcha!", "うん、クスクスがすごくおいしい！"],
+  ["3andek 9attous walla kalb?", "猫か犬を飼ってる？", "Tu as un chat ou un chien ?", "9attous = 猫、kalb = 犬、walla = それとも。", "3andi 9attousa", "メス猫を飼ってる"],
+  ["Chesmou weldek?", "息子さんの名前は？", "Comment s'appelle ton fils ?", "weld = 息子。娘は bent。", "Esmou Youssef", "ユセフだよ"],
+  ["Bentek 9addech 3omrha?", "娘さんは何歳？", "Ta fille a quel âge ?", "3omr = 年齢。", "3omrha 3achra snin", "10歳"],
+  ["Tet3acha m3a 3aieltek?", "家族と夕ごはんを食べる？", "Tu dînes avec ta famille ?", "m3a = 〜と一緒に（avec）。", "Ey, kol lila", "うん、毎晩"],
+  ["3aieltek kbira?", "大家族なの？", "Ta famille est grande ?", "", "Ey, kbira barcha!", "うん、すごく大きい！"]
+ ]},
+ {id:"ask-work",title:"聞いてみよう：仕事・勉強",desc:"仕事と勉強",ask:true,items:[
+  ["Chnowa ta3mel fi 7yetek?", "お仕事は何をしてるの？", "Tu fais quoi dans la vie ?", "直訳「人生で何をしてる？」。", "Ena mo3allem", "先生です（女性なら mo3allma）"],
+  ["Win ta5dem?", "どこで働いてるの？", "Tu travailles où ?", "5dem = 働く。", "Na5dem fi banka", "銀行で働いてる"],
+  ["T7ebb 5edmtek?", "仕事は好き？", "Tu aimes ton travail ?", "", "Ey, n7ebbha barcha", "うん、すごく好き"],
+  ["Wa9tech tebda el 5edma?", "仕事は何時から？", "Tu commences le travail à quelle heure ?", "", "Mel thmanya", "8時から"],
+  ["Ta9ra walla ta5dem?", "学生？それとも働いてる？", "Tu étudies ou tu travailles ?", "", "Na9ra fil fac", "大学で勉強してる（fac = 大学）"],
+  ["Chnowa ta9ra?", "何を勉強してるの？", "Tu étudies quoi ?", "", "Na9ra informatique", "情報科学を勉強してる"],
+  ["5edmtek sa3ba?", "仕事は大変？", "Ton travail est difficile ?", "", "Chwaya, ama behya", "少し。でもいい仕事だよ"],
+  ["Ta5dem kol nhar?", "毎日働いてるの？", "Tu travailles tous les jours ?", "", "La, 5amsa ayyem fil jem3a", "ううん、週5日"],
+  ["Tat3allem lougha o5ra?", "ほかの言語も勉強してる？", "Tu apprends une autre langue ?", "lougha = 言語。", "Nat3allem l'anglais", "英語を勉強してる"],
+  ["Chnowa t7ebb ta3mel ba3d?", "将来は何をしたい？", "Tu veux faire quoi plus tard ?", "", "N7ebb nsafer barcha", "たくさん旅行したい"]
+ ]},
+ {id:"ask-hobby",title:"聞いてみよう：趣味",desc:"好きなこと",ask:true,items:[
+  ["Chnowa t7ebb ta3mel fil wa9t el fadhi?", "暇なときは何をするのが好き？", "Tu aimes faire quoi pendant ton temps libre ?", "wa9t el fadhi = 空いた時間。", "N7ebb na9ra ktob", "本を読むのが好き"],
+  ["T7ebb el foot?", "サッカーは好き？", "Tu aimes le foot ?", "チュニジアではサッカーの話でとても盛り上がります。", "Ey! N7ebb el Espérance", "うん！エスペランス（チーム名）が好き"],
+  ["T7ebb el mousi9a?", "音楽は好き？", "Tu aimes la musique ?", "", "Ey, n7ebb el mezoued", "うん、メズウェド（チュニジアの民謡）が好き"],
+  ["Chkoun el mghanni elli t7ebbou?", "好きな歌手は誰？", "C'est qui ton chanteur préféré ?", "chkoun = 誰。", "N7ebb Saber Rebaï", "サベル・レバイが好き"],
+  ["Ta3mel sport?", "スポーツはする？", "Tu fais du sport ?", "", "Ey, nemchi lel salle", "うん、ジムに行ってる（salle = ジム）"],
+  ["T7ebb tetfarrej fil aflem?", "映画を見るのは好き？", "Tu aimes regarder des films ?", "tetfarrej = 見る（テレビ・映画）。", "Ey, barcha!", "うん、すごく！"],
+  ["T7ebb ttayeb?", "料理するのは好き？", "Tu aimes cuisiner ?", "", "Ey, n7ebb ntayeb", "うん、料理が好き"],
+  ["T7ebb tersem?", "絵を描くのは好き？", "Tu aimes dessiner ?", "", "La, ama n7ebb el origami!", "ううん、でも折り紙は好き！"],
+  ["Tetfarrej fil anime?", "アニメは見る？", "Tu regardes des animés ?", "", "Ey, n7ebb el anime el yabani barcha", "うん、日本のアニメが大好き"],
+  ["T7ebb el b7ar?", "海は好き？", "Tu aimes la mer ?", "b7ar = 海。", "Ey, nemchi lel b7ar kol sif", "うん、毎年夏に行く"]
+ ]},
+ {id:"ask-food",title:"聞いてみよう：食べ物",desc:"食べ物と飲み物",ask:true,items:[
+  ["Chnowa mekltek el mfadhla?", "一番好きな料理は？", "C'est quoi ton plat préféré ?", "mfadhla = お気に入りの。", "El kosksi bel 7out", "魚のクスクス"],
+  ["Klit lyoum?", "今日はごはん食べた？", "Tu as mangé aujourd'hui ?", "気づかいの一言としてよく使います。", "Ey, klit", "うん、食べたよ"],
+  ["T7ebb el 7ar?", "辛いのは好き？", "Tu aimes le piquant ?", "", "Ey, n7ebb el harissa!", "うん、ハリッサが好き！"],
+  ["Win a7sen blasa nekel fiha?", "おいしいお店はどこ？", "C'est où le meilleur endroit pour manger ?", "blasa = 場所。", "Fi Sidi Bou Said famma restau behi", "シディ・ブ・サイドにいいレストランがあるよ"],
+  ["T7ebb el 9ahwa walla ettey?", "コーヒー派？お茶派？", "Tu préfères le café ou le thé ?", "9ahwa = コーヒー。", "N7ebb el 9ahwa", "コーヒーが好き"],
+  ["Klit sushi 9bal?", "お寿司を食べたことある？", "Tu as déjà mangé des sushis ?", "9bal = 前に。", "La, 3omri ma klit", "ううん、一度もない"],
+  ["Chnowa tekel fil sbe7?", "朝ごはんは何を食べる？", "Tu manges quoi le matin ?", "sbe7 = 朝。", "5obz w zit zitoun", "パンとオリーブオイル"],
+  ["Ta3ref ttayeb brik?", "ブリックを作れる？", "Tu sais faire des briks ?", "ta3ref = 〜できる・知っている。", "Ey, sahel barcha!", "うん、すごく簡単！"],
+  ["Chnowa a7sen 7lou tounsi?", "おすすめのチュニジアのお菓子は？", "C'est quoi le meilleur gâteau tunisien ?", "7lou = お菓子・甘いもの。", "El makroudh!", "マクルード（デーツ入りの焼き菓子）！"],
+  ["T7ebb tekel m3aya?", "一緒に食べない？", "Tu veux manger avec moi ?", "m3aya = 私と一緒に。", "Ey, bkol far7a!", "うん、喜んで！"]
+ ]},
+ {id:"ask-weekend",title:"聞いてみよう：週末・休み",desc:"週末と休みの日",ask:true,items:[
+  ["Chnowa 3malt fil weekend?", "週末は何をした？", "Tu as fait quoi ce week-end ?", "weekend はそのまま通じます。", "Mchit lel b7ar m3a s7abi", "友達と海に行った（s7ab = 友達）"],
+  ["Chnowa bech ta3mel fil weekend?", "週末は何をするの？", "Tu vas faire quoi ce week-end ?", "", "Bech nerta7 fi dar", "家でゆっくりする（dar = 家）"],
+  ["Wa9tech el 3otla mte3ek?", "休みはいつ？", "C'est quand tes vacances ?", "3otla = 休暇。", "Fi sif", "夏だよ"],
+  ["Win t7ebb tet3adda el 3otla?", "休みはどこで過ごしたい？", "Tu veux passer tes vacances où ?", "", "Fi Djerba", "ジェルバ島で"],
+  ["Tor9od barcha fil weekend?", "週末はたくさん寝る？", "Tu dors beaucoup le week-end ?", "r9ad = 寝る。", "Ey, lin el dhohr!", "うん、お昼まで！"],
+  ["To5rej m3a s7abek?", "友達と出かける？", "Tu sors avec tes amis ?", "5raj = 出かける。", "Ey, nemchiw l9ahwa", "うん、カフェに行くよ"],
+  ["Chnowa 3malt el bera7 fil lil?", "昨日の夜は何をした？", "Tu as fait quoi hier soir ?", "lil = 夜。", "Tfarrajt fi film", "映画を見た"],
+  ["Famma 7aja behya na3melha hna fil weekend?", "週末、このあたりで何か楽しいことある？", "Il y a quelque chose de bien à faire ici le week-end ?", "7aja = もの・こと。", "Ey, el souk nhar el a7ad", "うん、日曜日の市場"],
+  ["Chnowa a7la 7aja 3maltha el 3am hedha?", "今年一番楽しかったことは？", "C'est quoi la meilleure chose que tu as faite cette année ?", "el 3am hedha = 今年。", "Safart l Italia", "イタリアに旅行した"],
+  ["Nhar el a7ad chnowa ta3mel 3ada?", "日曜日はいつも何をしてる？", "Tu fais quoi d'habitude le dimanche ?", "3ada = いつも（d'habitude）。", "Nerta7 w netfarraj fil foot", "休んで、サッカーを見る"]
+ ]},
+ {id:"ask-weather",title:"聞いてみよう：天気・季節",desc:"天気と季節",ask:true,items:[
+  ["Kifech el ta9s lyoum?", "今日の天気はどう？", "Il fait quel temps aujourd'hui ?", "ta9s = 天気。", "Behi, famma chams", "いい天気、晴れてる（chams = 太陽）"],
+  ["Bech tsobb ghodwa?", "明日は雨が降る？", "Il va pleuvoir demain ?", "sobb = （雨が）降る。", "Ma na3rafch", "わからない"],
+  ["S5oun barcha fil sif hna?", "ここは夏すごく暑いの？", "Il fait très chaud ici en été ?", "sif = 夏。", "Ey, s5oun barcha!", "うん、すごく暑い！"],
+  ["T7ebb el chta?", "冬（雨の季節）は好き？", "Tu aimes l'hiver ?", "chta = 冬・雨。", "La, n7ebb el sif", "ううん、夏が好き"],
+  ["Famma thalj fi Tounes?", "チュニジアで雪は降る？", "Il neige en Tunisie ?", "thalj = 雪。", "Ey, fi 3in Draham", "うん、アイン・ドラハム（山の町）で"],
+  ["Chnowa a7la fasl?", "一番好きな季節は？", "C'est quoi la plus belle saison ?", "fasl = 季節。", "El rbi3", "春"],
+  ["Bered lyoum, sa7?", "今日は寒いね？", "Il fait froid aujourd'hui, hein ?", "", "Ey, bered barcha", "うん、すごく寒い"],
+  ["El ri7 9wiya lyoum, sa7?", "今日は風が強いね？", "Il y a beaucoup de vent aujourd'hui, hein ?", "ri7 = 風。", "Ey, 9wiya barcha", "うん、すごく強い"],
+  ["Wa9tech a7la wa9t nzour Tounes?", "チュニジアに来るのに一番いい時期は？", "C'est quand le meilleur moment pour visiter la Tunisie ?", "nzour = 訪れる。", "Fil rbi3 walla fil 5rif", "春か秋"],
+  ["Ta7mel el s5ana?", "暑さには強い？", "Tu supportes la chaleur ?", "s5ana = 暑さ。", "Ey, t3awwedt", "うん、慣れてる"]
+ ]},
+ {id:"ask-town",title:"聞いてみよう：町・住まい",desc:"町と住まい",ask:true,items:[
+  ["Win toskon?", "どこに住んでるの？", "Tu habites où ?", "", "Fil Marsa", "マルサに"],
+  ["Mnin enti?", "出身はどこ？", "Tu es d'où ?", "mnin = どこから。", "Ena men Sfax", "スファックス出身"],
+  ["T7ebb el blasa elli toskon fiha?", "住んでいるところは好き？", "Tu aimes l'endroit où tu habites ?", "", "Ey, hedya barcha", "うん、すごく静か"],
+  ["Famma souk 9rib men hna?", "この近くに市場はある？", "Il y a un marché près d'ici ?", "9rib = 近い。", "Ey, 9rib barcha", "うん、すぐ近く"],
+  ["Kifech nemchi l Sidi Bou Said?", "シディ・ブ・サイドへはどうやって行く？", "Comment je vais à Sidi Bou Said ?", "kifech = どうやって。", "5oudh el TGM", "TGM（郊外電車）に乗って"],
+  ["9addech yeklef el taxi l centre ville?", "中心街までタクシーでいくら？", "Combien coûte le taxi jusqu'au centre-ville ?", "yeklef = （値段が）かかる。", "Fi 7doud 5amsa dinar", "5ディナールくらい"],
+  ["Win famma pharmacie?", "薬局はどこ？", "Où est la pharmacie ?", "pharmacie はフランス語のまま。", "Fi ekher el chare3", "通りの突き当たり（chare3 = 通り）"],
+  ["Famma blasa behya nchoufha?", "見どころはある？", "Il y a un bel endroit à voir ?", "", "Ey, el medina!", "うん、メディナ（旧市街）！"],
+  ["Toskon m3a 3aieltek?", "家族と住んでるの？", "Tu habites avec ta famille ?", "", "La, noskon wa7di", "ううん、一人暮らし"],
+  ["Mnin jit lyoum?", "今日はどこから来たの？", "Tu es venu d'où aujourd'hui ?", "", "Jit men Ariana", "アリアナから来た"]
+ ]},
+ {id:"ask-travel",title:"聞いてみよう：旅行",desc:"旅行",ask:true,items:[
+  ["Safart lel 5arej?", "海外に行ったことある？", "Tu as déjà voyagé à l'étranger ?", "5arej = 外国。", "Ey, mchit l França", "うん、フランスに行った"],
+  ["T7ebb tzour el Japon?", "日本に行ってみたい？", "Tu aimerais visiter le Japon ?", "", "Ey, barcha! 7olmi", "うん、すごく！夢なんだ（7olm = 夢）"],
+  ["Chnowa a7la blasa fi Tounes?", "チュニジアで一番素敵な場所は？", "C'est quoi le plus bel endroit en Tunisie ?", "a7la = 一番素敵な。", "Djerba w Tozeur", "ジェルバとトズール"],
+  ["Mchit lel Sahra?", "サハラ砂漠に行ったことある？", "Tu es allé au Sahara ?", "", "Ey, fi Douz", "うん、ドゥーズで"],
+  ["T7ebb tsafer wa7dek walla m3a s7abek?", "一人旅派？友達と行く派？", "Tu préfères voyager seul ou avec tes amis ?", "wa7dek = 一人で。", "M3a s7abi", "友達と"],
+  ["Win t7ebb temchi ba3d?", "次はどこに行きたい？", "Tu veux aller où ensuite ?", "", "N7ebb nemchi l Turkia", "トルコに行きたい"],
+  ["Rkebt el tayyara 9bal?", "飛行機に乗ったことある？", "Tu as déjà pris l'avion ?", "tayyara = 飛行機。", "Ey, marra wa7da", "うん、一回"],
+  ["9addech men wa9t men Tounes l Bnzart?", "チュニスからビゼルトまでどれくらい？", "Il faut combien de temps de Tunis à Bizerte ?", "", "Sa3a bel karhba", "車で1時間（karhba = 車）"],
+  ["Chnowa lazem nechri men Tounes?", "チュニジアのおみやげは何がいい？", "Qu'est-ce que je dois acheter en Tunisie ?", "lazem = 〜しなければ、nechri = 買う。", "Zit zitoun w deglet nour", "オリーブオイルとデーツ"],
+  ["Ta3ref Sidi Bou Said?", "シディ・ブ・サイドを知ってる？", "Tu connais Sidi Bou Said ?", "", "Ey, bled behya barcha", "うん、とても素敵な町"]
+ ]},
+ {id:"ask-japan",title:"聞いてみよう：日本の話",desc:"日本と日本文化",ask:true,items:[
+  ["Ta3ref el Japon?", "日本のことは知ってる？", "Tu connais le Japon ?", "", "Chwaya, ama n7ebb el thaqafa mte3kom", "少し。でも日本の文化が好き"],
+  ["Klit mekla yabaniya 9bal?", "日本料理を食べたことある？", "Tu as déjà mangé japonais ?", "", "Ey, sushi! Bnin barcha", "うん、お寿司！すごくおいしかった"],
+  ["Ta3ref el sakura?", "桜を知ってる？", "Tu connais les sakura ?", "", "Ey, chefetha fil teswira", "うん、写真で見た（teswira = 写真）"],
+  ["T7ebb tat3allem el yabani?", "日本語を勉強してみたい？", "Tu veux apprendre le japonais ?", "", "Ey, n7ebb barcha!", "うん、すごくしたい！"],
+  ["Ta3ref ta9ra el katakana?", "カタカナは読める？", "Tu sais lire le katakana ?", "", "La, mazelt", "ううん、まだ"],
+  ["T7ebb nekteblek esmek bel yabani?", "名前を日本語で書いてあげようか？", "Tu veux que j'écrive ton nom en japonais ?", "nekteblek = あなたのために書く。", "Ey, brabi!", "うん、お願い！"],
+  ["Chnowa ta3ref 3al Japon?", "日本について何を知ってる？", "Tu connais quoi du Japon ?", "", "El samourai w el manga", "侍とマンガ"],
+  ["Jarrabt el origami?", "折り紙をやったことある？", "Tu as déjà essayé l'origami ?", "jarrab = 試す。", "La, hedhi awwel marra", "ううん、今日が初めて"],
+  ["Chnowa a7la 7aja fil atelier?", "ワークショップで何が一番楽しかった？", "Qu'est-ce que tu as préféré dans l'atelier ?", "ワークショップの最後にぴったり。", "Ktebt esmi bel katakana!", "カタカナで名前を書いたこと！"],
+  ["T7ebb tji lel atelier ejjey?", "次のワークショップにも来たい？", "Tu veux venir au prochain atelier ?", "ejjey = 次の。", "Ey, akid!", "うん、もちろん！"]
+ ]},
+ {id:"ask-misc",title:"聞いてみよう：気持ち・連絡",desc:"気づかいと連絡先",ask:true,items:[
+  ["Labes 3lik?", "大丈夫？", "Ça va ? Tout va bien ?", "心配なときに。", "Ey, labes, ya3tik essa7a", "うん、大丈夫、ありがとう"],
+  ["Chbik?", "どうしたの？", "Qu'est-ce qui t'arrive ?", "元気がなさそうな人に。", "Ma famma chay, ta3ban chwaya", "なんでもない、少し疲れただけ"],
+  ["Chnowa far7ek lyoum?", "今日は何が嬉しかった？", "Qu'est-ce qui t'a rendu heureux aujourd'hui ?", "", "Chouft s7abi", "友達に会えた"],
+  ["3andek Instagram?", "インスタやってる？", "Tu as Instagram ?", "", "Ey, nab3athlek", "うん、送るね"],
+  ["Najjem nsawwer m3ak?", "一緒に写真を撮ってもいい？", "Je peux prendre une photo avec toi ?", "nsawwer = 写真を撮る。", "Ey, akid!", "うん、もちろん！"],
+  ["Chnowa noumrou mte3ek?", "電話番号は？", "C'est quoi ton numéro ?", "noumrou = 番号（numéro）。", "Nab3athlek bel WhatsApp", "WhatsApp で送るね"],
+  ["Wa9tech 3id miledek?", "誕生日はいつ？", "C'est quand ton anniversaire ?", "3id miled = 誕生日。", "Fi juillet", "7月"],
+  ["Chnowa t7ebb fi Tounes akther?", "チュニジアの一番好きなところは？", "Qu'est-ce que tu aimes le plus en Tunisie ?", "akther = 一番・もっと。", "El nes w el mekla", "人と食べ物"],
+  ["Chnowa lazem nat3allem ba3d fil tounsi?", "チュニジア語、次は何を覚えたらいい？", "Qu'est-ce que je dois apprendre ensuite en tunisien ?", "相手が先生になってくれます。", "El kelmet mta3 el souk", "市場で使う言葉"],
+  ["Nchoufek marra o5ra?", "また会える？", "On se revoit ?", "", "Inchallah!", "きっと！（そうなりますように）"]
+ ]},
+ {id:"start",title:"ワークショップを始める",desc:"座ってもらう・見てもらう",items:[
+  ["Yalla nebdew","さあ、始めましょう","Allez, on commence","Yalla = さあ。とてもよく使います。"],
+  ["O93dou, brabi","座ってください","Asseyez-vous, s'il vous plaît","brabi = お願いします（s'il te plaît）。"],
+  ["Choufou haka","見てください、こうやります","Regardez, comme ça","haka = こうやって（comme ça）。"],
+  ["Esm3ou","聞いてください","Écoutez"],
+  ["Hedha / Hedhi","これ（男性名詞／女性名詞）","Ça / celui-ci, celle-ci","迷ったら指をさして Hedha でOK。"],
+  ["Kol wa7ed","一人ずつ／それぞれ","Chacun"],
+  ["5oudhou wa7da","1つずつ取ってください","Prenez-en une"],
+  ["Lyoum bech na3mlou…","今日は…を作ります","Aujourd'hui on va faire…","後ろに作るもの（omamori など）を続けます。"]
+ ]},
+ {id:"steps",title:"作業の指示",desc:"書く・切る・折る・貼る",items:[
+  ["Ektbou esmkom","名前を書いてください","Écrivez votre nom","カタカナの名前を書く場面で。"],
+  ["9oussou","（ハサミで）切ってください","Coupez","1人なら 9ous。"],
+  ["Etwiw el werqa","紙を折ってください","Pliez la feuille","werqa = 紙。"],
+  ["Lass9ou hna","ここに貼ってください","Collez ici","hna = ここ。"],
+  ["A5tarou el lawn","色を選んでください","Choisissez la couleur","lawn = 色。"],
+  ["Bechwaya","ゆっくり","Doucement","丁寧な作業をお願いするときに。"],
+  ["Estannew chwaya","少し待ってください","Attendez un peu","chwaya = 少し（un peu）。"],
+  ["3awdou","もう一度やってください","Recommencez / Répétez"],
+  ["Kammlou","続けてください／仕上げてください","Continuez / Finissez"],
+  ["Kammeltou?","終わりましたか？","Vous avez fini ?"],
+  ["A3tini","ちょうだい／渡して","Donne-moi"]
+ ]},
+ {id:"craft",title:"工作の指示（桜カード）",desc:"桜色・桜の形・しおり",items:[
+  ["5oudhou carta b lawn el sakura", "桜色のカードを取ってください", "Prenez une carte couleur sakura", "carta = カード、b lawn = 〜色の。"],
+  ["9ossou 3la chakl el sakura", "桜の形に切ってください", "Coupez en forme de fleur de cerisier", "chakl = 形、3la = 〜に沿って。"],
+  ["9ossou 3al 5att", "線に沿って切ってください", "Coupez sur la ligne", "5att = 線。"],
+  ["Dawwrou el werqa w intouma t9ossou", "紙を回しながら切ってください", "Tournez le papier en coupant", "丸い形をきれいに切るコツ。dawwrou = 回して。"],
+  ["Etwiw el carta fil nos", "カードを半分に折ってください", "Pliez la carte en deux", "nos = 半分。"],
+  ["Lass9ou el sakura 3al carta", "桜をカードに貼ってください", "Collez la fleur sur la carte", "3al = 〜の上に。"],
+  ["Lawwnou el warda b rose", "花をピンクで塗ってください", "Coloriez la fleur en rose", "lawwnou = 色を塗って、warda = 花。"],
+  ["Ektbou kelma bel yabani", "日本語で言葉を書いてください", "Écrivez un mot en japonais", "kelma = 言葉・単語。"],
+  ["Ta99bou hna", "ここに穴をあけてください", "Faites un trou ici", "しおりのリボンを通す穴に。"],
+  ["Da55lou el 5ait fil t9ab", "穴にひもを通してください", "Passez le fil dans le trou", "t9ab = 穴。"],
+  ["Hedhi marque-page", "これはしおりです", "C'est un marque-page", "marque-page はフランス語のまま。"],
+  ["El sakura heya warda el Japon", "桜は日本の花です", "Le sakura est la fleur du Japon", "作品の説明に。"],
+  ["Tfatta7 fil rbi3", "春に咲きます", "Elle fleurit au printemps", "tfatta7 = 咲く、rbi3 = 春。"]
+ ]},
+ {id:"tunisian",title:"チュニジア人がよく使う表現",desc:"3aychek・Saha・Yezzi・Ya3ni…",items:[
+  ["3aychek!", "ありがとう！", "Merci !", "直訳「あなたが長生きしますように」。ありがとうの代わりにとてもよく使います。みんなには 3aychkom。"],
+  ["Saha!", "おいしく食べてね！よかったね！", "Bon appétit ! / Bravo !", "食事中の人、新しい物を買った人、髪を切った人などに。返事は Y3aychek。"],
+  ["Yezzi!", "もういい！やめて！", "Ça suffit !", "冗談で「もうやめてよ〜」にも。"],
+  ["Ya5i chbik?", "ねえ、どうしたの？", "Mais qu'est-ce qui t'arrive ?", "ya5i = ねえ・で？（話の前置き）。"],
+  ["Ya3ni ...", "つまり…／えっと…", "C'est-à-dire … / Euh …", "言葉を探すときの「えっと」。とてもよく使います。"],
+  ["Fissa!", "早く！急いで！", "Vite !", ""],
+  ["Chwaya chwaya", "ゆっくりゆっくり・少しずつ", "Doucement, petit à petit", "「焦らないで」の意味にも。"],
+  ["Normal", "大丈夫・ふつうだよ・問題ない", "Normal / Pas de souci", "フランス語のまま。「元気？」の返事にも。"],
+  ["Wallahi?", "本当に？", "C'est vrai ?", "驚いたときに。Wallahi! だと「本当だよ！」。"],
+  ["Bel 7a9?", "まじで？本当？", "Sérieux ?", ""],
+  ["Tfadhel", "どうぞ", "Je t'en prie / Vas-y", "物を渡すとき、席をゆずるとき。女性には Tfadhli、複数には Tfadhlou。"],
+  ["3la rasi!", "喜んで！お安いご用！", "Avec plaisir !", "直訳「私の頭の上に」。頼まれごとを引き受けるとき。"],
+  ["Rabbi m3ak", "がんばってね・気をつけてね", "Que Dieu soit avec toi", "別れぎわや、何かに挑む人に。"],
+  ["Bslama!", "じゃあね！さようなら！", "Au revoir !", ""],
+  ["Ya 7asra!", "ああ、懐かしい！あの頃はよかった！", "Ah, le bon vieux temps !", "昔を思い出すときに。"],
+  ["Ma3lich, mektoub", "しょうがないね、運命だよ", "Tant pis, c'est le destin", "うまくいかなかったときのなぐさめ。"],
+  ["Behi behi", "わかったわかった・OK OK", "D'accord, d'accord", ""]
+ ]},
+ {id:"praise",title:"ほめる・励ます・意見",desc:"私も・〜と思う・〜と言ってた・笑顔が生まれる言葉",items:[
+  ["Ana zeda n7ebb nemchi!", "私も行きたい！", "Moi aussi, je veux y aller !", "ana zeda = 私も。n7ebb nemchi = 行きたい。"],
+  ["Ana zeda!", "私も！", "Moi aussi !", "いちばん短くて便利。"],
+  ["Nadhonn elli ...", "…だと思います", "Je pense que …", "【〜だと思う】Nadhonn elli ＋ 文。くだけた言い方は Nchouf elli ...。"],
+  ["Nadhonn elli bech tetsabb el mtar", "雨が降ると思う", "Je pense qu'il va pleuvoir", "bech = これから〜する。"],
+  ["Nadhonn elli hiya behya", "それはいいと思う", "Je pense que c'est bien", ""],
+  ["Nchouf elli enti 3andek el 7a9", "あなたが正しいと思う", "Je pense que tu as raison", "nchouf = 思う（直訳「見る」）。"],
+  ["Ma nadhonnech", "そうは思わない", "Je ne pense pas", "やわらかい反対。"],
+  ["Chnowa t9oul?", "どう思う？", "Qu'est-ce que tu en penses ?", "直訳「何て言う？」。意見を聞くときに。"],
+  ["9al elli ...", "（彼は）…だと言っていました", "Il a dit que …", "【〜と言っていた】9al elli ＋ 文。女性なら 9alet elli、みんななら 9alou elli。"],
+  ["9alet elli bech tji ghodwa", "（彼女は）明日来ると言っていました", "Elle a dit qu'elle viendrait demain", "9alet = 彼女は言った。"],
+  ["9al elli el atelier behi barcha", "（彼は）ワークショップがとてもよかったと言っていました", "Il a dit que l'atelier était très bien", ""],
+  ["9alou elli el mekla bnina", "みんな、料理がおいしいと言っていました", "Ils ont dit que le repas était délicieux", "9alou = 彼らは言った。"],
+  ["9oultlek elli ...", "…って言ったでしょ", "Je t'ai dit que …", "9oultlek = 私はあなたに言った。"],
+  ["Chnowa 9al?", "彼は何て言ってた？", "Qu'est-ce qu'il a dit ?", "女性なら Chnowa 9alet?"],
+  ["Sodfa!", "偶然だね！", "Quelle coïncidence !", "sodfa = 偶然。道でばったり会ったときに。"],
+  ["Ya sodfa, chnowa ta3mel hna?", "わあ偶然！ここで何してるの？", "Quelle coïncidence, tu fais quoi ici ?", ""],
+  ["Ana zeda! Sodfa!", "私も！偶然だね！", "Moi aussi ! Quelle coïncidence !", "同じものが好きだったときなどに。"],
+  ["Eddenya sghira!", "世間は狭いね！", "Le monde est petit !", "直訳「世界は小さい」。"],
+  ["Mektoub? Hhh", "運命かな？笑", "C'est le destin ? Haha", "mektoub = 運命（直訳「書かれていたこと」）。冗談っぽく、笑いながら。hhh はチュニジアのネットでの「笑」。"],
+  ["Mouch sodfa, mektoub!", "偶然じゃない、運命だよ！", "Ce n'est pas un hasard, c'est le destin !", "笑いながら言うと楽しい雰囲気に。"],
+  ["Ana zeda nchouf haka", "私もそう思う", "Je pense pareil", "直訳「私もそう見る」。"],
+  ["3andek el 7a9", "その通りだね", "Tu as raison", "直訳「あなたには正しさがある」。"],
+  ["Ana mouch m3ak", "私はそう思わない", "Je ne suis pas d'accord", "直訳「私はあなたと一緒じゃない」。やわらかく言うなら Ma nadhonnech。"],
+  ["Ana zeda ma n7ebbch", "私も好きじゃない", "Moi non plus, je n'aime pas", "否定のときも ana zeda。"],
+  ["Behi!","いいね！／OK","Bien ! / D'accord","返事の「OK」としても使えます。"],
+  ["Behi barcha!","とても上手！","Très bien !","barcha = とても（beaucoup）。"],
+  ["Hayel!","すごい！最高！","Génial !"],
+  ["Bravo 3likom!","みなさん、よくできました！","Bravo à vous !","1人なら Bravo 3lik。"],
+  ["Mriguel!","完璧！","Parfait ! / Super !","くだけた言い方。"],
+  ["Ma3lich","大丈夫、気にしないで","C'est pas grave","失敗した人に。"],
+  ["Mouch mochkla","問題ないよ","Pas de problème"],
+  ["Ya3tikom essa7a","ありがとう／おつかれさま","Merci / Bon travail","最後のお礼にぴったり。1人なら Ya3tik essa7a。"],
+  ["Parfait!", "パーフェクト！", "Parfait !", "フランス語のまま通じます。"],
+  ["Chatra barcha!", "（女性に）すごく上手！", "Tu es très douée !", "chatra = 上手・器用（女性）。男性には Chater barcha!"],
+  ["Chater barcha!", "（男性に）すごく上手！", "Tu es très doué !", "chater = 上手・器用（男性）。"],
+  ["Tbarkallah!", "すごい！上手！", "Bravo ! (admiratif)", "作品や子どもをほめるとき、とてもよく使います。"],
+  ["Ma chaa Allah!", "わあ、すばらしい！", "Magnifique !", "感動したときに。"],
+  ["Kif el pro!", "プロみたい！", "Comme un pro !", "kif = 〜みたい。"],
+  ["Zid haka!", "その調子！", "Continue comme ça !", "zid = 続けて、haka = そのように。"],
+  ["5edma ndhifa!", "きれいな仕事！丁寧だね！", "Du beau travail, bien propre !", "ndhifa = きれい・丁寧。"]
+ ]},
+ {id:"nice",title:"人をほめる",desc:"優しいね・友達だよ・服や髪型が素敵",items:[
+  ["Enti kif el princesse!", "あなたはプリンセスみたい！（女性に）", "Tu es comme une princesse !", "kif = 〜みたい。princesse はフランス語のまま通じます。"],
+  ["Enti kif el prince!", "あなたはプリンスみたい！（男性に）", "Tu es comme un prince !", "prince もフランス語のまま。"],
+  ["Enti sa7bti", "あなたは私の友達です（女性に）", "Tu es mon amie", "sa7bti = 私の女友達。"],
+  ["Enti sa7bi", "あなたは私の友達です（男性に）", "Tu es mon ami", "sa7bi = 私の男友達。enti は男女どちらにも使えます。"],
+  ["Intouma s7abi", "みなさんは私の友達です", "Vous êtes mes amis", "s7abi = 私の友達たち。ワークショップの最後に。"],
+  ["Far7ana elli 3addit wa9t m3ak", "あなたと時間を過ごせて嬉しい", "Je suis contente d'avoir passé du temps avec toi", "3addit wa9t = 時間を過ごした、m3ak = あなたと。far7ana は女性形（男性は far7an）。"],
+  ["Far7ana elli 3addit wa9t m3akom", "みなさんと時間を過ごせて嬉しい", "Je suis contente d'avoir passé du temps avec vous", "m3akom = みなさんと。ワークショップの最後に。"],
+  ["Dima far7ana ki nkoun m3ak", "あなたといるといつも嬉しい", "Je suis toujours contente quand je suis avec toi", "dima = いつも、ki nkoun = 〜といるとき。"],
+  ["Enti a3az sa7bti fi Tounes", "あなたはチュニジアでいちばんの友達です", "Tu es ma meilleure amie en Tunisie", "a3az = いちばん大切な。男性には a3az sa7bi。"],
+  ["Far7ana elli 3andi sa7ba kifek", "あなたみたいな友達がいて嬉しい", "Je suis contente d'avoir une amie comme toi", "kifek = あなたみたいな。男性には sa7eb kifek。"],
+  ["Enti dhrifa barcha!","あなたは優しいね！（女性に）","Tu es très gentille !","男性には Enti dhrif barcha!。dhrif = 感じがいい・優しい。"],
+  ["3andek muscles behyin!", "いい筋肉だね！", "Tu as de beaux muscles !", "muscles はフランス語のまま通じます。"],
+  ["Enti 9wi barcha!", "すごく力持ちだね！強いね！（男性に）", "Tu es très fort !", "9wi = 強い。女性には 9wiya。"],
+  ["Tmachi lel salle?", "ジムに通ってるの？", "Tu vas à la salle de sport ?", "チュニジアではジムを salle と言います。"],
+  ["Kol nhar ta3mel sport?", "毎日トレーニングしてるの？", "Tu fais du sport tous les jours ?", "sport もフランス語のまま。"],
+  ["Bdenek mrigel!", "いい体してるね！", "Tu es en super forme !", "bden = 体、mrigel = 完璧・いい感じ。"],
+  ["Enti mezyena barcha!", "あなたはとてもきれい！（女性に）", "Tu es très belle !", "mezyena = きれい。男性には mezyen。"],
+  ["Dh7ektek behya!", "笑顔が素敵！", "Ton sourire est beau !", "dh7ka = 笑顔。"],
+  ["3inik behyin!", "目がきれいだね！", "Tes yeux sont beaux !", "3inik = あなたの目。"],
+  ["Enti dhakiya barcha!", "あなたはとても頭がいいね！（女性に）", "Tu es très intelligente !", "男性には dhki barcha。"],
+  ["Enti m5ad5a barcha!", "あなたは働き者だね！（女性に）", "Tu es très travailleuse !", "5edma（仕事）から。男性には m5ad5ed。"],
+  ["Ta5dem barcha, tbarkallah!", "よく働くね、すごい！", "Tu travailles beaucoup, bravo !", "ta5dem = 働く（男女同じ形）。tbarkallah をつけると心からのほめ言葉に。"],
+  ["Ya3tik essa7a 3al 5edma!", "お仕事おつかれさま！", "Merci pour ton travail !", "働いている人へのねぎらい。とてもよく使います。"],
+  ["Ta9ra barcha, tbarkallah!", "よく勉強してるね、すごい！", "Tu étudies beaucoup, bravo !", "ta9ra = 勉強する（男女同じ形）。"],
+  ["Zid haka, bech tnajja7!", "その調子、きっと合格するよ！", "Continue comme ça, tu vas réussir !", "tnajja7 = 合格する・成功する。"],
+  ["Fhamt bel ser3a!", "理解が早いね！", "Tu as compris vite !", "fhamt = 分かった、bel ser3a = 早く。ワークショップで。"],
+  ["Lyoum zeda ta9ra barcha?", "今日もたくさん勉強してるの？", "Tu étudies beaucoup aujourd'hui aussi ?", "zeda = 〜も。"],
+  ["Lyoum zeda ta5dem?", "今日も仕事してるの？", "Tu travailles aujourd'hui aussi ?", "返事は Ey, na5dem（うん、働いてる）／La, 3andi 3otla（ううん、休み）。"],
+  ["Ey, na5dem", "うん、仕事してるよ", "Oui, je travaille", ""],
+  ["Lyoum zeda 9rit barcha!", "今日もたくさん勉強したよ！", "J'ai beaucoup étudié aujourd'hui aussi !", "自分のことを言うとき。9rit = 勉強した。"],
+  ["Enti dima mbasma", "あなたはいつも笑顔だね", "Tu souris toujours", "dima = いつも。"],
+  ["3andek dhaw9 behi!", "センスがいいね！", "Tu as bon goût !", "dhaw9 = 好み・センス。服や部屋、作品に。"],
+  ["Enti m3allma behya!", "いい先生だね！（女性に）", "Tu es une bonne prof !", "男性には m3allem behi。"],
+  ["Ma7lek!", "かわいい！素敵！", "Que tu es mignonne !", "子ども・赤ちゃん・かわいい物にも。"],
+  ["Ta7ki bel yabani behi barcha!", "日本語、とても上手に話すね！", "Tu parles très bien japonais !", "ワークショップの参加者に。"],
+  ["Enti mta3 9alb!", "心の温かい人だね！", "Tu as un grand cœur !", "直訳「心の人」。"],
+  ["Ya3tik essa7a 3al mekla, bnina barcha!", "ごはん、すごくおいしい！ありがとう", "Merci, le repas est délicieux !", "料理を作ってくれた人へ。mekla = 料理、bnina = おいしい。"],
+  ["9albek abyedh","心がきれいな人だね","Tu as un cœur pur","直訳は「あなたの心は白い」。とても温かいほめ言葉です。"],
+  ["Lebsetek behya barcha lyoum!","今日の服、すごく素敵！","Ta tenue est très belle aujourd'hui !","lebsa = 服装、lyoum = 今日。"],
+  ["Lebsetek classe!","その服、かっこいい！","Ta tenue est classe !","classe はフランス語のまま。「おしゃれ」の意味でよく使います。"],
+  ["Coiffure mta3ek behya lyoum!","今日の髪型いいね！","Ta coiffure est belle aujourd'hui !","mta3ek = あなたの。coiffure はフランス語。"],
+  ["Sabbatek behi barcha!","その靴、素敵！","Tes chaussures sont très belles !","sabbat = 靴。"],
+  ["Ya3jebni el lawn!","その色、好き！","J'aime bien la couleur !","服でも作品でも使えます。"],
+  ["Bsa7tek!","（新しい服や物に）よかったね、似合うね！","À ta santé ! / Profite bien !","チュニジアらしい一言。新しい服・髪型・完成した作品を見たときに。言われた人は Ya3tik essa7a と返します。"],
+  ["Far7ana barcha, ya3tik essa7a!","嬉しい、ありがとう！","Je suis très contente, merci !","far7ana = 嬉しい（女性形。男性は far7an）。ほめられたときの返事にも。"]
+ ]},
+ {id:"adj",title:"基本の形容詞",desc:"男性形 / 女性形",items:[
+  ["kbir / kbira","大きい","grand / grande","女性形は最後に -a を足すのが基本。"],
+  ["sghir / sghira","小さい","petit / petite"],
+  ["behi / behya","良い・素敵","bien / beau, belle"],
+  ["5ayeb / 5ayba","悪い・まずい","mauvais / mauvaise"],
+  ["jmil / jmila","きれい","beau / belle"],
+  ["bnin / bnina","おいしい","bon / bonne（goût）","例: El brik bnin!（ブリックおいしい！）"],
+  ["s5oun / s5ouna","暑い・熱い","chaud / chaude"],
+  ["bered / berda","寒い・冷たい","froid / froide"],
+  ["jdid / jdida","新しい","nouveau / nouvelle"],
+  ["9dim / 9dima","古い","vieux / vieille"],
+  ["twil / twila","長い・背が高い","long / grand"],
+  ["9sir / 9sira","短い・背が低い","court / petit"],
+  ["ghali / ghalya","（値段が）高い","cher / chère"],
+  ["r5is / r5isa","安い","pas cher"],
+  ["sa3ib / sa3ba","難しい","difficile"],
+  ["sahel / sahla","簡単","facile"],
+  ["far7an / far7ana","嬉しい","content / contente"],
+  ["ta3ban / ta3bana","疲れた","fatigué / fatiguée"],
+  ["7lou / 7lowa","甘い・かわいい","sucré / mignon"]
+ ]},
+ {id:"pat1",title:"文型：してもいい・だめ・しなきゃ",desc:"許可・禁止・義務",items:[
+  ["Najjem no93ed hna?", "ここに座ってもいいですか？", "Je peux m'asseoir ici ?", "【〜してもいい？】Najjem ＋ 私の今の形。najjem = 私はできる。"],
+  ["Najjem nsawwer?", "写真を撮ってもいいですか？", "Je peux prendre une photo ?", "【〜してもいい？】Najjem ＋ nsawwer（私が写真を撮る）。"],
+  ["Ma tnajjemch tsawwer hna", "ここで写真を撮ってはいけません", "Tu ne peux pas prendre de photos ici", "【〜してはいけない】Ma tnajjemch ＋ あなたの今の形。直訳「あなたは〜できない」。"],
+  ["Ma t9ossouch el 5ait tawa", "今は糸を切らないでください", "Ne coupez pas le fil maintenant", "【〜しないで】ma ＋ 命令の形 ＋ ch。みんなには -ouch。"],
+  ["Lazem nemchi", "行かなきゃ", "Je dois y aller", "【〜しなければならない】Lazem ＋ 今の形。"],
+  ["Lazem tektbou esmkom 9bal", "先に名前を書かなければいけません", "Vous devez d'abord écrire votre nom", "【〜しなければならない】lazem ＋ tektbou（みなさんが書く）。9bal = 先に。"],
+  ["Mouch lazem tkammlou lyoum", "今日終わらせなくてもいいです", "Vous n'êtes pas obligés de finir aujourd'hui", "【〜しなくてもいい】Mouch lazem ＋ 今の形。mouch = 〜ではない。"],
+  ["Mouch lazem tjibou chay", "何も持ってこなくていいです", "Vous n'avez rien à apporter", "【〜しなくてもいい】tjibou = みなさんが持ってくる、chay = 何も。"]
+ ]},
+ {id:"pat2",title:"文型：できる・したい",desc:"可能・希望",items:[
+  ["Najjem nji ghodwa", "明日来られます", "Je peux venir demain", "【〜できる（都合・許可）】Najjem ＋ 今の形。"],
+  ["Na3ref nekteb bel yabani", "日本語で書けます", "Je sais écrire en japonais", "【〜できる（能力）】Na3ref ＋ 今の形。na3ref = 知っている・やり方がわかる。"],
+  ["Ma najjemch nji ghodwa", "明日は来られません", "Je ne peux pas venir demain", "【〜できない】ma najjem ch ＋ 今の形。"],
+  ["Ma na3rafch na9ra bel 3arbi", "アラビア文字は読めません", "Je ne sais pas lire l'arabe", "【〜できない（能力）】ma na3raf ch ＋ 今の形。"],
+  ["N7ebb nemchi l Djerba", "ジェルバ島に行きたいです", "Je veux aller à Djerba", "【〜したい】N7ebb ＋ 今の形。n7ebb = 好き・〜したい。"],
+  ["N7ebb nat3allem tounsi akther", "もっとチュニジア語を勉強したいです", "Je veux apprendre plus le tunisien", "【〜したい】akther = もっと。"],
+  ["Ma n7ebbch nemchi tawa", "今は行きたくありません", "Je ne veux pas partir maintenant", "【〜したくない】ma n7ebb ch ＋ 今の形。"],
+  ["Ma n7ebbch nekel 7ar barcha", "辛すぎるのは食べたくないです", "Je ne veux pas manger trop piquant", "【〜したくない】断るときもやわらかく言えます。"]
+ ]},
+ {id:"pat3",title:"文型：準備・予定・誘う",desc:"ておく・てある・つもり・ましょう",items:[
+  ["Bech n7adher el werqa 9bal", "紙を先に用意しておきます", "Je vais préparer le papier à l'avance", "【〜しておく】bech ＋ 今の形 ＋ 9bal（前もって）。"],
+  ["Bech n5alli el m9ass hna", "ハサミをここに置いておきます", "Je laisse les ciseaux ici", "【〜しておく】n5alli = 置いておく・残しておく。"],
+  ["El werqa m7adhra", "紙は用意してあります", "Le papier est prêt", "【〜してある】「〜された」の形を使います。m7adhra = 用意された。"],
+  ["Esmek mektoub hna", "あなたの名前はここに書いてあります", "Ton nom est écrit ici", "【〜してある】mektoub = 書かれた。"],
+  ["Bech nerja3 l Tounes", "チュニジアにまた来るつもりです", "Je vais revenir en Tunisie", "【〜するつもり】Bech ＋ 今の形。"],
+  ["Nnawi na3mel atelier o5ra", "もう一度ワークショップをするつもりです", "J'ai l'intention de refaire un atelier", "【〜するつもり（しっかり決めている）】Nnawi ＋ 今の形。"],
+  ["Nekteblek esmek?", "お名前を書きましょうか？", "Je t'écris ton nom ?", "【〜しましょうか？】私の今の形をそのまま質問にするだけ。"],
+  ["N7ell el chobbek?", "窓を開けましょうか？", "J'ouvre la fenêtre ?", "【〜しましょうか？】chobbek = 窓。"],
+  ["Yalla na3mlou taswira!", "写真を撮りましょう！", "Allez, on prend une photo !", "【〜しましょう！】Yalla ＋ 私たちの今の形。"],
+  ["Yalla nchoufou!", "見てみましょう！", "Allez, on regarde !", "【〜しましょう！】yalla = さあ。"]
+ ]},
+ {id:"pat4",title:"文型：知ってる？・したことある？",desc:"経験を聞く",items:[
+  ["Ta3ref el origami?", "折り紙を知ってる？", "Tu connais l'origami ?", "【〜を知ってる？】Ta3ref ＋ 名詞。", "Ey, na3rfou", "うん、知ってる"],
+  ["Ta3ref Kyoto?", "京都を知ってる？", "Tu connais Kyoto ?", "【〜を知ってる？】", "La, ma na3rafch", "ううん、知らない"],
+  ["3omrek mchit lel Japon?", "日本に行ったことある？", "Tu es déjà allé au Japon ?", "【〜したことある？】3omrek ＋ 過去形。3omrek = これまでに（直訳「あなたの人生で」）。", "La, 3omri ma mchit", "ううん、一度もない（3omri ma ＋ 過去形 = 一度も〜ない）"],
+  ["3omrek mchit l Paris?", "パリに行ったことある？", "Tu es déjà allé à Paris ?", "【〜に行ったことある？】3omrek mchit l ＋ 場所。", "Ey, marra wa7da", "うん、一回"],
+  ["3omrek klit onigiri?", "おにぎりを食べたことある？", "Tu as déjà mangé un onigiri ?", "【〜を食べたことある？】3omrek klit ＋ 食べ物。", "La, chnowa hedha?", "ううん、それ何？"],
+  ["3omrek klit sushi?", "お寿司を食べたことある？", "Tu as déjà mangé des sushis ?", "", "Ey, klit marra", "うん、一回食べた"],
+  ["3omrek chrabt matcha?", "抹茶を飲んだことある？", "Tu as déjà bu du matcha ?", "【〜を飲んだことある？】3omrek chrabt ＋ 飲み物。", "Ey, n7ebbou barcha!", "うん、大好き！"],
+  ["3omrek chift kimono?", "着物を見たことある？", "Tu as déjà vu un kimono ?", "【〜を見たことある？】3omrek chift ＋ 名詞。", "Ey, fil teswira", "うん、写真で"]
+ ]},
+ {id:"qw",title:"疑問詞（どこ・なに・いつ…）",desc:"聞きたいことを聞く",items:[
+  ["Win el toilette?", "トイレはどこ？", "Où sont les toilettes ?", "【どこ】win"],
+  ["Win najjem nechri hedha?", "これはどこで買えますか？", "Où est-ce que je peux acheter ça ?", "【どこで買える？】win najjem nechri ＋ 物。nechri = 買う。"],
+["Win najjem nechri el 5ait?", "糸はどこで買えますか？", "Où est-ce que je peux acheter du fil ?", "ワークショップの材料探しに。"],
+["Win najjem nechri puce?", "SIMカードはどこで買えますか？", "Où est-ce que je peux acheter une puce ?", "チュニジアでは SIM カードを puce と呼びます。"],
+  ["Chnowa hedha?", "これは何？", "C'est quoi, ça ?", "【なに】chnowa"],
+  ["Kifech nekteb esmi?", "名前はどうやって書くの？", "Comment j'écris mon nom ?", "【どうやって】kifech"],
+  ["9addech hedha?", "これはいくら？", "Ça coûte combien ?", "【いくら】9addech。市場で必ず使います。"],
+  ["9addech el wa9t?", "今、何時？", "Il est quelle heure ?", "【何時】9addech el wa9t（直訳「時間はいくつ？」）"],
+  ["Wa9tech yebda el atelier?", "ワークショップは何時に始まる？", "L'atelier commence à quelle heure ?", "【いつ・何時に】wa9tech"],
+  ["Chkoun kammel?", "終わった人は誰？", "Qui a fini ?", "【誰】chkoun。ワークショップで便利。"],
+  ["M3a chkoun jit?", "誰と来たの？", "Tu es venu avec qui ?", "【誰と】m3a chkoun（m3a = 〜と）"],
+  ["Lwin temchi?", "どこへ行くの？", "Tu vas où ?", "【どこへ】lwin（l = 〜へ ＋ win）"],
+  ["Mnin jit?", "どこから来たの？", "Tu viens d'où ?", "【どこから】mnin"],
+  ["Mel wa9tech tat3allem el yabani?", "いつから日本語を勉強してるの？", "Depuis quand tu apprends le japonais ?", "【いつから】mel wa9tech（mel = 〜から）"],
+  ["7atta lwa9tech ta93ed fi Tounes?", "いつまでチュニジアにいるの？", "Tu restes en Tunisie jusqu'à quand ?", "【いつまで】7atta lwa9tech（7atta = 〜まで）"],
+  ["3lech?", "なぜ？", "Pourquoi ?", "【なぜ】3lech"],
+  ["Ama wa7ed t7ebb?", "どれがいい？", "Lequel tu veux ?", "【どれ】ama wa7ed（女性名詞なら ama wa7da）"],
+  ["9addech men wa7da t7ebb?", "いくつ欲しい？", "Tu en veux combien ?", "【いくつ】9addech men ..."],
+  ["Ama lawn t7ebb?", "何色がいい？", "Quelle couleur tu veux ?", "【何の・どの】ama ＋ 名詞"]
+ ]},
+ {id:"cafe",title:"カフェで",desc:"注文・砂糖・Wi-Fi・お会計",items:[
+  ["Chnowa t7ebb tochrob?", "（店員）何を飲みますか？", "Qu'est-ce que vous voulez boire ?", "店員さんがよく言うこと。"],
+  ["3tini capucin, 3aychek", "カプチーノをください", "Un capucin, s'il vous plaît", "capucin = チュニジアの小さいカプチーノ。3tini = ください。"],
+  ["3tini direct", "カフェラテをください", "Un direct, s'il vous plaît", "direct = チュニジアのミルク多めのコーヒー。"],
+  ["N7ebb tey bel bondo9", "松の実入りのお茶をお願いします", "Je voudrais un thé aux pignons", "エリさんの好きなお茶！bondo9 = 松の実。"],
+  ["Bla sokkor, 3aychek", "砂糖なしでお願いします", "Sans sucre, s'il vous plaît", "チュニジアのお茶はとても甘いので便利。"],
+  ["Chwaya sokkor", "砂糖は少しで", "Un peu de sucre", ""],
+  ["Dabbouza ma, 3aychek", "お水を1本ください", "Une bouteille d'eau, s'il vous plaît", "dabbouza = ボトル、ma = 水。"],
+  ["Famma wifi?", "Wi-Fiはありますか？", "Il y a du wifi ?", ""],
+  ["Chnowa el code mta3 el wifi?", "Wi-Fiのパスワードは何ですか？", "C'est quoi le code du wifi ?", ""],
+  ["Najjem n93ed hna?", "ここに座ってもいいですか？", "Je peux m'asseoir ici ?", ""],
+  ["L'addition, 3aychek", "お会計お願いします", "L'addition, s'il vous plaît", "フランス語のままでOK。"]
+ ]},
+ {id:"resto",title:"レストランで",desc:"席・メニュー・注文・おいしい",items:[
+  ["Tawla l jouj, 3aychek", "2人です（テーブルをお願いします）", "Une table pour deux, s'il vous plaît", "tawla = テーブル。3人なら l thletha。"],
+  ["Najjem nchouf el menu?", "メニューを見せてもらえますか？", "Je peux voir le menu ?", ""],
+  ["Chnowa tnasa7ni?", "おすすめは何ですか？", "Qu'est-ce que vous me conseillez ?", ""],
+  ["Chnowa el spécialité mta3kom?", "お店の名物は何ですか？", "C'est quoi votre spécialité ?", ""],
+  ["N7ebb couscous bel 7out", "魚のクスクスをお願いします", "Je voudrais un couscous au poisson", "7out = 魚、l7am = 肉、djej = 鶏。"],
+  ["Mouch 7ar barcha, 3aychek", "あまり辛くしないでください", "Pas trop piquant, s'il vous plaît", "7ar = 辛い。harissa に注意！"],
+  ["Ma nekelch l7am", "肉は食べません", "Je ne mange pas de viande", ""],
+  ["Fih l7am?", "肉は入っていますか？", "Il y a de la viande dedans ?", "fih = 中に入っている。"],
+  ["Bnin barcha!", "とてもおいしい！", "C'est délicieux !", "bnin / bnina = おいしい。"],
+  ["Chba3t, 3aychek", "おなかいっぱいです、ありがとう", "J'ai bien mangé, merci", "もっと勧められたときに。"],
+  ["Najjem n5alles bel carte?", "カードで払えますか？", "Je peux payer par carte ?", "n5alles = 払う。"],
+  ["Ya3tikom essa7a, kol chay kan behi", "ごちそうさま、全部おいしかったです", "Merci, tout était très bon", "帰るときに。"]
+ ]},
+ {id:"shop",title:"買い物・市場で",desc:"いくら・値切る・サイズ",items:[
+  ["9addech?", "いくら？", "C'est combien ?", "いちばん短い言い方。"],
+  ["Ghali barcha!", "高すぎる！", "C'est trop cher !", "ghali = 高い。市場では値切るのがふつう。"],
+  ["Na99es chwaya?", "少し安くしてもらえますか？", "Vous pouvez baisser un peu ?", "na99es = 下げる。笑顔で言うのがコツ。"],
+  ["Na3tik 20 dinar", "20ディナールでどう？", "Je vous donne 20 dinars", "na3tik = あなたにあげる。"],
+  ["Akher soum?", "最終価格はいくら？", "C'est quoi le dernier prix ?", "soum = 値段。"],
+  ["Behi, n5ou", "OK、買います", "D'accord, je le prends", "n5ou = 取る・買う。"],
+  ["Nchouf bark, 3aychek", "見ているだけです", "Je regarde seulement, merci", "bark = 〜だけ。"],
+  ["Famma lawn e5or?", "ほかの色はありますか？", "Il y a une autre couleur ?", ""],
+  ["Famma 9yas akbar?", "もっと大きいサイズはありますか？", "Il y a une taille plus grande ?", "9yas = サイズ。小さいなら asghar。"],
+  ["Najjem nlabsou?", "試着してもいいですか？", "Je peux l'essayer ?", ""],
+  ["3tini sachet, 3aychek", "袋をください", "Un sachet, s'il vous plaît", "sachet はフランス語のまま。"],
+  ["Hedha cadeau", "これはプレゼントです", "C'est un cadeau", "包んでほしいときに。"]
+ ]},
+ {id:"help",title:"質問・困ったとき",desc:"わからないときの助け舟",items:[
+  ["Fhemtou?","わかりましたか？","Vous avez compris ?"],
+  ["Fhemt","わかりました","J'ai compris"],
+  ["Ma fhemtech","わかりませんでした","Je n'ai pas compris"],
+  ["3awed, brabi","もう一度お願いします","Répète, s'il te plaît"],
+  ["Famma as2la?","質問はありますか？","Il y a des questions ?","famma = ある（il y a）。"],
+  ["Chnowa?","何？","Quoi ?"],
+  ["Kifech?","どうやって？","Comment ?"],
+  ["Win?","どこ？","Où ?"],
+  ["Te7kiw bel fransi?","フランス語は話せますか？","Vous parlez français ?","困ったらフランス語に切り替えてOK。"],
+  ["Sama7ni","ごめんなさい／すみません","Pardon / Excuse-moi"]
+ ]},
+ {id:"num",title:"数字 1〜10",desc:"数える・配る",items:[
+  ["Wa7ed","1","Un"],["Zouz","2","Deux","Tunisia らしい言い方。"],["Tletha","3","Trois"],["Arb3a","4","Quatre"],["5omsa","5","Cinq"],
+  ["Setta","6","Six"],["Sab3a","7","Sept"],["Thmanya","8","Huit"],["Tes3a","9","Neuf"],["3achra","10","Dix"]
+ ]},
+ {id:"things",title:"色と道具",desc:"ワークショップの材料",items:[
+  ["A7mer","赤","Rouge"],["Ak7el","黒","Noir"],["Abyedh","白","Blanc"],["Azra9","青","Bleu"],["A5dher","緑","Vert"],["Asfer","黄色","Jaune"],
+  ["Rose","ピンク","Rose","フランス語のままで通じます。"],
+  ["Werqa","紙","Feuille / papier"],["M9ass","ハサミ","Ciseaux"],["Stylo","ペン","Stylo","フランス語のまま。"],["Colle","のり","Colle","フランス語のまま。"],["5ait","糸","Fil"]
+ ]}
+];
+UNITS.forEach(u=>u.items=u.items.map(([tn,ja,fr,n,ans,ansJa],i)=>({id:u.id+"-"+i,tn,ja,fr,n,ans,ansJa,qa:!!u.qa,unit:u.id})));
+const ALL = UNITS.flatMap(u=>u.items);
+
+// Arabic-script versions, only for the computer voice (not shown on screen)
+const AR={
+"Aslema!":"عسلامة!","Ahla bikom!":"أهلا بيكم!","Mar7ba bikom":"مرحبا بيكم","Sbe7 el 5ir":"صباح الخير","Chniya a7walkom?":"شنيّة أحوالكم؟","Labes, el 7amdoulillah":"لاباس، الحمد لله","Esmi Eri":"إسمي إيري","Ena yabaniya":"آنا يابانيّة","Ena nat3allem tounsi":"آنا نتعلّم تونسي","Chesmek?":"شسمك؟","Metcharfin":"متشرّفين","Bislema":"بالسلامة",
+"Enti yabaniya?":"إنتي يابانيّة؟","Ey, ena yabaniya":"إيه، آنا يابانيّة","Enti chinwiya?":"إنتي شينويّة؟","La, ena yabaniya":"لا، آنا يابانيّة","Enti mel Japon?":"إنتي مالجابون؟","Ey, ena mel Japon":"إيه، آنا مالجابون","Tefhem tounsi?":"تفهم تونسي؟","Chwaya! Ena nat3allem":"شويّة! آنا نتعلّم","Toskon hna?":"تسكن هنا؟","La, noskon fi Tchéquie":"لا، نسكن في تشيكيا","3lech jit l Tounes?":"علاش جيت لتونس؟","Jit bech nwarrikom ethaqafa el yabaniya":"جيت باش نورّيكم الثقافة اليابانيّة","T7eb Tounes?":"تحبّ تونس؟","Ey, n7eb Tounes barcha!":"إيه، نحبّ تونس برشا!","9addech men marra jit l Tounes?":"قدّاش من مرّة جيت لتونس؟","Hedhi awwel marra":"هذي أوّل مرّة","Wa9tech jit?":"وقتاش جيت؟","Jit el jem3a elli fetet":"جيت الجمعة اللي فاتت","Wa9tech terja3?":"وقتاش ترجع؟","Narja3 el jem3a ejjeya":"نرجع الجمعة الجاية","Win mchit fi Tounes?":"وين مشيت في تونس؟","Mchit l Cap Angela fi Bnzart, a9sa chmel Afri9ya!":"مشيت لكاب أنجيلا في بنزرت، أقصى شمال إفريقيا!","T7eb el mekla ettounsiya?":"تحبّ الماكلة التونسيّة؟","Ey! N7eb barcha ettey bel bondo9!":"إيه! نحبّ برشا التاي بالبوندق!","Bech terja3 l Tounes marra o5ra?":"باش ترجع لتونس مرّة أخرى؟","Ey, inchallah!":"إيه، إن شاء الله!","Chnowa ra2yek fi Tounes?":"شنوّة رأيك في تونس؟","Tounes behya barcha!":"تونس بهيّة برشا!","Chnowa ra2yek fi ettwensa?":"شنوّة رأيك في التوانسة؟","Ettwensa nes behya w karmin barcha":"التوانسة ناس بهيّة وكرمين برشا","Jeya l Tounes l 5edma walla tetfassa7?":"جاية لتونس للخدمة ولّا تتفسّح؟","Jit l 5edma, na3mel atelier!":"جيت للخدمة، نعمل أتولييه!",
+"Nchoufek ba3d!":"نشوفك بعد!","Nchoufek ghodwa!":"نشوفك غدوة!","Nji ba3d":"نجي بعد","Netla9aw ba3d":"نتلاقاو بعد","Inchallah netla9aw marra o5ra!":"إن شاء الله نتلاقاو مرّة أخرى!","3andek wa9t lyoum?":"عندك وقت اليوم؟","3andek wa9t tawa?":"عندك وقت توّا؟","Najjem nkallmek tawa?":"نجّم نكلّمك توّا؟",
+"Mriguel lyoum?":"مريقل اليوم؟","Ey, mriguel!":"إيه، مريقل!","Chniya el moral lyoum?":"شنيّة المورال اليوم؟","El moral fel 3ali!":"المورال في العالي!","Kifech sa7tek lyoum?":"كيفاش صحّتك اليوم؟","Bon courage fil imti7an!":"بون كوراج في الامتحان!","Merci barcha!":"مرسي برشا!","Bon courage fil 9raya!":"بون كوراج في القراية!","Merci, ya3tik essa7a!":"مرسي، يعطيك الصحّة!","N3awnek?":"نعاونك؟","Tnajjem t3awenni?":"تنجّم تعاونّي؟","Far7ana barcha, ya3tik essa7a!":"فرحانة برشا، يعطيك الصحّة!","Chnowa 3malt el bera7?":"شنوّة عملت البارح؟","Mchit l souk w klit brik":"مشيت للسوق وكليت بريك","Chnowa 9a3da ta3mel?":"شنوّة قاعدة تعمل؟","9a3da nat3allem tounsi":"قاعدة نتعلّم تونسي","Chnowa bech ta3mel ghodwa?":"شنوّة باش تعمل غدوة؟","Bech na3mel atelier mta3 omamori":"باش نعمل أتولييه متاع أوماموري","Win mechya?":"وين ماشية؟","Mechya l souk":"ماشية للسوق","Chrabt tey?":"شربت تاي؟","Ey, chrabt tey bel bondo9":"إيه، شربت تاي بالبوندق","El kosksi bnin?":"الكسكسي بنين؟","Ey, bnin barcha!":"إيه، بنين برشا!","Lyoum s5oun barcha, sa7?":"اليوم سخون برشا، صحّ؟","Ey, s5oun barcha!":"إيه، سخون برشا!","Ta3bana?":"تعبانة؟","Chwaya, ama far7ana!":"شويّة، أما فرحانة!","Tounsi sa3ib?":"التونسي صعيب؟","Te7ki tounsi?":"تحكي تونسي؟","Ey, chwaya. Nat3allem kol nhar.":"إيه، شويّة. نتعلّم كل نهار.","Chwaya sa3ib, ama n7ebbou!":"شويّة صعيب، أما نحبّو!",
+"kbir / kbira":"كبير، كبيرة","sghir / sghira":"صغير، صغيرة","behi / behya":"بهي، بهيّة","5ayeb / 5ayba":"خايب، خايبة","jmil / jmila":"جميل، جميلة","bnin / bnina":"بنين، بنينة","s5oun / s5ouna":"سخون، سخونة","bered / berda":"بارد، باردة","jdid / jdida":"جديد، جديدة","9dim / 9dima":"قديم، قديمة","twil / twila":"طويل، طويلة","9sir / 9sira":"قصير، قصيرة","ghali / ghalya":"غالي، غالية","r5is / r5isa":"رخيص، رخيصة","sa3ib / sa3ba":"صعيب، صعيبة","sahel / sahla":"ساهل، ساهلة","far7an / far7ana":"فرحان، فرحانة","ta3ban / ta3bana":"تعبان، تعبانة","7lou / 7lowa":"حلو، حلوة",
+"3andek 5out?":"عندك خوت؟","Ey, 3andi 5ou w o5t":"إيه، عندي خو وأخت","3andek sghar?":"عندك صغار؟","Ey, 3andi wa7ed":"إيه، عندي واحد","Win yeskno 3aieltek?":"وين يسكنو عايلتك؟","Fi Tounes el 3asma":"في تونس العاصمة","Kifech a7wel el 3ayla?":"كيفاش أحوال العايلة؟","Labes, el 7amdoulillah":"لاباس، الحمد لله","Ommek ttayeb bnin?":"أمّك تطيّب بنين؟","Ey, ta3mel kosksi bnin barcha!":"إيه، تعمل كسكسي بنين برشا!","3andek 9attous walla kalb?":"عندك قطّوس ولّا كلب؟","3andi 9attousa":"عندي قطّوسة","Chesmou weldek?":"شسمو ولدك؟","Esmou Youssef":"إسمو يوسف","Bentek 9addech 3omrha?":"بنتك قدّاش عمرها؟","3omrha 3achra snin":"عمرها عشرة سنين","Tet3acha m3a 3aieltek?":"تتعشّى مع عايلتك؟","Ey, kol lila":"إيه، كل ليلة","3aieltek kbira?":"عايلتك كبيرة؟","Ey, kbira barcha!":"إيه، كبيرة برشا!","Chnowa ta3mel fi 7yetek?":"شنوّة تعمل في حياتك؟","Ena mo3allem":"آنا معلّم","Win ta5dem?":"وين تخدم؟","Na5dem fi banka":"نخدم في بنكة","T7ebb 5edmtek?":"تحبّ خدمتك؟","Ey, n7ebbha barcha":"إيه، نحبّها برشا","Wa9tech tebda el 5edma?":"وقتاش تبدا الخدمة؟","Mel thmanya":"مالثمنية","Ta9ra walla ta5dem?":"تقرا ولّا تخدم؟","Na9ra fil fac":"نقرا في الفاك","Chnowa ta9ra?":"شنوّة تقرا؟","Na9ra informatique":"نقرا أنفورماتيك","5edmtek sa3ba?":"خدمتك صعيبة؟","Chwaya, ama behya":"شويّة، أما بهيّة","Ta5dem kol nhar?":"تخدم كل نهار؟","La, 5amsa ayyem fil jem3a":"لا، خمسة أيّام في الجمعة","Tat3allem lougha o5ra?":"تتعلّم لغة أخرى؟","Nat3allem l'anglais":"نتعلّم الأنقليزية","Chnowa t7ebb ta3mel ba3d?":"شنوّة تحبّ تعمل بعد؟","N7ebb nsafer barcha":"نحبّ نسافر برشا","Chnowa t7ebb ta3mel fil wa9t el fadhi?":"شنوّة تحبّ تعمل في الوقت الفاضي؟","N7ebb na9ra ktob":"نحبّ نقرا كتب","T7ebb el foot?":"تحبّ الفوت؟","Ey! N7ebb el Espérance":"إيه! نحبّ الترجي","T7ebb el mousi9a?":"تحبّ الموسيقى؟","Ey, n7ebb el mezoued":"إيه، نحبّ المزود","Chkoun el mghanni elli t7ebbou?":"شكون المغنّي اللي تحبّو؟","N7ebb Saber Rebaï":"نحبّ صابر الرباعي","Ta3mel sport?":"تعمل سبور؟","Ey, nemchi lel salle":"إيه، نمشي للسال","T7ebb tetfarrej fil aflem?":"تحبّ تتفرّج في الأفلام؟","Ey, barcha!":"إيه، برشا!","T7ebb ttayeb?":"تحبّ تطيّب؟","Ey, n7ebb ntayeb":"إيه، نحبّ نطيّب","T7ebb tersem?":"تحبّ ترسم؟","La, ama n7ebb el origami!":"لا، أما نحبّ الأوريغامي!","Tetfarrej fil anime?":"تتفرّج في الأنمي؟","Ey, n7ebb el anime el yabani barcha":"إيه، نحبّ الأنمي الياباني برشا","T7ebb el b7ar?":"تحبّ البحر؟","Ey, nemchi lel b7ar kol sif":"إيه، نمشي للبحر كل صيف","Chnowa mekltek el mfadhla?":"شنوّة ماكلتك المفضّلة؟","El kosksi bel 7out":"الكسكسي بالحوت","Klit lyoum?":"كليت اليوم؟","Ey, klit":"إيه، كليت","T7ebb el 7ar?":"تحبّ الحار؟","Ey, n7ebb el harissa!":"إيه، نحبّ الهريسة!","Win a7sen blasa nekel fiha?":"وين أحسن بلاصة ناكل فيها؟","Fi Sidi Bou Said famma restau behi":"في سيدي بو سعيد فمّا ريستو بهي","T7ebb el 9ahwa walla ettey?":"تحبّ القهوة ولّا التاي؟","N7ebb el 9ahwa":"نحبّ القهوة","Klit sushi 9bal?":"كليت سوشي قبل؟","La, 3omri ma klit":"لا، عمري ما كليت","Chnowa tekel fil sbe7?":"شنوّة تاكل في الصباح؟","5obz w zit zitoun":"خبز وزيت زيتون","Ta3ref ttayeb brik?":"تعرف تطيّب بريك؟","Ey, sahel barcha!":"إيه، ساهل برشا!","Chnowa a7sen 7lou tounsi?":"شنوّة أحسن حلو تونسي؟","El makroudh!":"المقروض!","T7ebb tekel m3aya?":"تحبّ تاكل معايا؟","Ey, bkol far7a!":"إيه، بكل فرحة!","Chnowa 3malt fil weekend?":"شنوّة عملت في الويكاند؟","Mchit lel b7ar m3a s7abi":"مشيت للبحر مع صحابي","Chnowa bech ta3mel fil weekend?":"شنوّة باش تعمل في الويكاند؟","Bech nerta7 fi dar":"باش نرتاح في الدار","Wa9tech el 3otla mte3ek?":"وقتاش العطلة متاعك؟","Fi sif":"في الصيف","Win t7ebb tet3adda el 3otla?":"وين تحبّ تتعدّى العطلة؟","Fi Djerba":"في جربة","Tor9od barcha fil weekend?":"ترقد برشا في الويكاند؟","Ey, lin el dhohr!":"إيه، لين الظهر!","To5rej m3a s7abek?":"تخرج مع صحابك؟","Ey, nemchiw l9ahwa":"إيه، نمشيو للقهوة","Chnowa 3malt el bera7 fil lil?":"شنوّة عملت البارح في الليل؟","Tfarrajt fi film":"تفرّجت في فيلم","Famma 7aja behya na3melha hna fil weekend?":"فمّا حاجة بهيّة نعملها هنا في الويكاند؟","Ey, el souk nhar el a7ad":"إيه، السوق نهار الأحد","Chnowa a7la 7aja 3maltha el 3am hedha?":"شنوّة أحلى حاجة عملتها العام هذا؟","Safart l Italia":"سافرت لإيطاليا","Nhar el a7ad chnowa ta3mel 3ada?":"نهار الأحد شنوّة تعمل عادة؟","Nerta7 w netfarraj fil foot":"نرتاح ونتفرّج في الفوت","Kifech el ta9s lyoum?":"كيفاش الطقس اليوم؟","Behi, famma chams":"بهي، فمّا شمس","Bech tsobb ghodwa?":"باش تصبّ غدوة؟","Ma na3rafch":"ما نعرفش","S5oun barcha fil sif hna?":"سخون برشا في الصيف هنا؟","Ey, s5oun barcha!":"إيه، سخون برشا!","T7ebb el chta?":"تحبّ الشتاء؟","La, n7ebb el sif":"لا، نحبّ الصيف","Famma thalj fi Tounes?":"فمّا ثلج في تونس؟","Ey, fi 3in Draham":"إيه، في عين دراهم","Chnowa a7la fasl?":"شنوّة أحلى فصل؟","El rbi3":"الربيع","Bered lyoum, sa7?":"بارد اليوم، صحّ؟","Ey, bered barcha":"إيه، بارد برشا","El ri7 9wiya lyoum, sa7?":"الريح قويّة اليوم، صحّ؟","Ey, 9wiya barcha":"إيه، قويّة برشا","Wa9tech a7la wa9t nzour Tounes?":"وقتاش أحلى وقت نزور تونس؟","Fil rbi3 walla fil 5rif":"في الربيع ولّا في الخريف","Ta7mel el s5ana?":"تحمل السخانة؟","Ey, t3awwedt":"إيه، تعوّدت","Win toskon?":"وين تسكن؟","Fil Marsa":"في المرسى","Mnin enti?":"منين إنتي؟","Ena men Sfax":"آنا من صفاقس","T7ebb el blasa elli toskon fiha?":"تحبّ البلاصة اللي تسكن فيها؟","Ey, hedya barcha":"إيه، هادية برشا","Famma souk 9rib men hna?":"فمّا سوق قريب من هنا؟","Ey, 9rib barcha":"إيه، قريب برشا","Kifech nemchi l Sidi Bou Said?":"كيفاش نمشي لسيدي بو سعيد؟","5oudh el TGM":"خوذ التي جي آم","9addech yeklef el taxi l centre ville?":"قدّاش يكلّف التاكسي للسونتر فيل؟","Fi 7doud 5amsa dinar":"في حدود خمسة دينار","Win famma pharmacie?":"وين فمّا فارماسي؟","Fi ekher el chare3":"في آخر الشارع","Famma blasa behya nchoufha?":"فمّا بلاصة بهيّة نشوفها؟","Ey, el medina!":"إيه، المدينة!","Toskon m3a 3aieltek?":"تسكن مع عايلتك؟","La, noskon wa7di":"لا، نسكن وحدي","Mnin jit lyoum?":"منين جيت اليوم؟","Jit men Ariana":"جيت من أريانة","Safart lel 5arej?":"سافرت للخارج؟","Ey, mchit l França":"إيه، مشيت لفرانسا","T7ebb tzour el Japon?":"تحبّ تزور الجابون؟","Ey, barcha! 7olmi":"إيه، برشا! حلمي","Chnowa a7la blasa fi Tounes?":"شنوّة أحلى بلاصة في تونس؟","Djerba w Tozeur":"جربة وتوزر","Mchit lel Sahra?":"مشيت للصحراء؟","Ey, fi Douz":"إيه، في دوز","T7ebb tsafer wa7dek walla m3a s7abek?":"تحبّ تسافر وحدك ولّا مع صحابك؟","M3a s7abi":"مع صحابي","Win t7ebb temchi ba3d?":"وين تحبّ تمشي بعد؟","N7ebb nemchi l Turkia":"نحبّ نمشي لتركيا","Rkebt el tayyara 9bal?":"ركبت الطيّارة قبل؟","Ey, marra wa7da":"إيه، مرّة وحدة","9addech men wa9t men Tounes l Bnzart?":"قدّاش من وقت من تونس لبنزرت؟","Sa3a bel karhba":"ساعة بالكرهبة","Chnowa lazem nechri men Tounes?":"شنوّة لازم نشري من تونس؟","Zit zitoun w deglet nour":"زيت زيتون ودقلة نور","Ta3ref Sidi Bou Said?":"تعرف سيدي بو سعيد؟","Ey, bled behya barcha":"إيه، بلاد بهيّة برشا","Ta3ref el Japon?":"تعرف الجابون؟","Chwaya, ama n7ebb el thaqafa mte3kom":"شويّة، أما نحبّ الثقافة متاعكم","Klit mekla yabaniya 9bal?":"كليت ماكلة يابانيّة قبل؟","Ey, sushi! Bnin barcha":"إيه، سوشي! بنين برشا","Ta3ref el sakura?":"تعرف الساكورا؟","Ey, chefetha fil teswira":"إيه، شفتها في التصويرة","T7ebb tat3allem el yabani?":"تحبّ تتعلّم الياباني؟","Ey, n7ebb barcha!":"إيه، نحبّ برشا!","Ta3ref ta9ra el katakana?":"تعرف تقرا الكاتاكانا؟","La, mazelt":"لا، مازلت","T7ebb nekteblek esmek bel yabani?":"تحبّ نكتبلك إسمك بالياباني؟","Ey, brabi!":"إيه، بربّي!","Chnowa ta3ref 3al Japon?":"شنوّة تعرف على الجابون؟","El samourai w el manga":"الساموراي والمانقا","Jarrabt el origami?":"جرّبت الأوريغامي؟","La, hedhi awwel marra":"لا، هذي أوّل مرّة","Chnowa a7la 7aja fil atelier?":"شنوّة أحلى حاجة في الأتولييه؟","Ktebt esmi bel katakana!":"كتبت إسمي بالكاتاكانا!","T7ebb tji lel atelier ejjey?":"تحبّ تجي للأتولييه الجاي؟","Ey, akid!":"إيه، أكيد!","Labes 3lik?":"لاباس عليك؟","Ey, labes, ya3tik essa7a":"إيه، لاباس، يعطيك الصحّة","Chbik?":"شبيك؟","Ma famma chay, ta3ban chwaya":"ما فمّا شي، تعبان شويّة","Chnowa far7ek lyoum?":"شنوّة فرّحك اليوم؟","Chouft s7abi":"شفت صحابي","3andek Instagram?":"عندك إنستغرام؟","Ey, nab3athlek":"إيه، نبعثلك","Najjem nsawwer m3ak?":"نجّم نصوّر معاك؟","Chnowa noumrou mte3ek?":"شنوّة النومرو متاعك؟","Nab3athlek bel WhatsApp":"نبعثلك بالواتساب","Wa9tech 3id miledek?":"وقتاش عيد ميلادك؟","Fi juillet":"في جويلية","Chnowa t7ebb fi Tounes akther?":"شنوّة تحبّ في تونس أكثر؟","El nes w el mekla":"الناس والماكلة","Chnowa lazem nat3allem ba3d fil tounsi?":"شنوّة لازم نتعلّم بعد في التونسي؟","El kelmet mta3 el souk":"الكلمات متاع السوق","Nchoufek marra o5ra?":"نشوفك مرّة أخرى؟","Inchallah!":"إن شاء الله!",
+"Far7ana barcha elli na3mel m3akom atelier yabani":"فرحانة برشا اللي نعمل معاكم أتولييه ياباني","Far7t barcha elli 3malt m3akom atelier yabani":"فرحت برشا اللي عملت معاكم أتولييه ياباني","Far7ana barcha elli nchoufkom lyoum":"فرحانة برشا اللي نشوفكم اليوم","Far7t barcha elli chiftkom":"فرحت برشا اللي شفتكم","Najjem no93ed hna?":"نجّم نقعد هنا؟","Najjem nsawwer?":"نجّم نصوّر؟","Ma tnajjemch tsawwer hna":"ما تنجّمش تصوّر هنا","Ma t9ossouch el 5ait tawa":"ما تقصّوش الخيط توّا","Lazem nemchi":"لازم نمشي","Lazem tektbou esmkom 9bal":"لازم تكتبو اسمكم قبل","Mouch lazem tkammlou lyoum":"موش لازم تكمّلو اليوم","Mouch lazem tjibou chay":"موش لازم تجيبو شي","Najjem nji ghodwa":"نجّم نجي غدوة","Na3ref nekteb bel yabani":"نعرف نكتب بالياباني","Ma najjemch nji ghodwa":"ما نجّمش نجي غدوة","Ma na3rafch na9ra bel 3arbi":"ما نعرفش نقرا بالعربي","N7ebb nemchi l Djerba":"نحبّ نمشي لجربة","N7ebb nat3allem tounsi akther":"نحبّ نتعلّم تونسي أكثر","Ma n7ebbch nemchi tawa":"ما نحبّش نمشي توّا","Ma n7ebbch nekel 7ar barcha":"ما نحبّش ناكل حار برشا","Bech n7adher el werqa 9bal":"باش نحضّر الورقة قبل","Bech n5alli el m9ass hna":"باش نخلّي المقصّ هنا","El werqa m7adhra":"الورقة محضّرة","Esmek mektoub hna":"إسمك مكتوب هنا","Bech nerja3 l Tounes":"باش نرجع لتونس","Nnawi na3mel atelier o5ra":"ننوي نعمل أتولييه أخرى","Nekteblek esmek?":"نكتبلك إسمك؟","N7ell el chobbek?":"نحلّ الشبّاك؟","Yalla na3mlou taswira!":"يلّا نعملو تصويرة!","Yalla nchoufou!":"يلّا نشوفو!",
+"Win el toilette?":"وين التواليت؟","Chnowa hedha?":"شنوّة هذا؟","Kifech nekteb esmi?":"كيفاش نكتب إسمي؟","9addech hedha?":"قدّاش هذا؟","9addech el wa9t?":"قدّاش الوقت؟","Wa9tech yebda el atelier?":"وقتاش يبدا الأتولييه؟","Chkoun kammel?":"شكون كمّل؟","M3a chkoun jit?":"مع شكون جيت؟","Lwin temchi?":"لوين تمشي؟","Mnin jit?":"منين جيت؟","Mel wa9tech tat3allem el yabani?":"من وقتاش تتعلّم الياباني؟","7atta lwa9tech ta93ed fi Tounes?":"حتّى لوقتاش تقعد في تونس؟","3lech?":"علاش؟","Ama wa7ed t7ebb?":"أما واحد تحبّ؟","9addech men wa7da t7ebb?":"قدّاش من وحدة تحبّ؟","Ama lawn t7ebb?":"أما لون تحبّ؟",
+"Parfait!":"بارفي!","Chatra barcha!":"شاطرة برشا!","Chater barcha!":"شاطر برشا!","Tbarkallah!":"تبارك الله!","Ma chaa Allah!":"ما شاء الله!","Kif el pro!":"كيف البرو!","Zid haka!":"زيد هكّا!","5edma ndhifa!":"خدمة نظيفة!",
+"5oudhou carta b lawn el sakura":"خوذو كارطة بلون الساكورا","9ossou 3la chakl el sakura":"قصّو على شكل الساكورا","9ossou 3al 5att":"قصّو على الخطّ","Dawwrou el werqa w intouma t9ossou":"دوّرو الورقة وإنتوما تقصّو","Etwiw el carta fil nos":"اطويو الكارطة في النصّ","Lass9ou el sakura 3al carta":"لصّقو الساكورا على الكارطة","Lawwnou el warda b rose":"لوّنو الوردة بروز","Ektbou kelma bel yabani":"اكتبو كلمة بالياباني","Ta99bou hna":"ثقّبو هنا","Da55lou el 5ait fil t9ab":"دخّلو الخيط في الثقب","Hedhi marque-page":"هذي مارك باج","El sakura heya warda el Japon":"الساكورا هي وردة الجابون","Tfatta7 fil rbi3":"تفتّح في الربيع",
+"Metchawka barcha!":"متشوّقة برشا!","Metchawka lel atelier ejjey!":"متشوّقة للأتولييه الجاي!","Nestanna fikom!":"نستنّى فيكم!","Lyoum kan behi barcha!":"اليوم كان بهي برشا!","Dh7akna barcha!":"ضحكنا برشا!","Ya3tikom essa7a 3al jaw!":"يعطيكم الصحّة على الجوّ!","Bech twa7chouni!":"باش توحشوني!",
+"Ta3ref el origami?":"تعرف الأوريغامي؟","Ey, na3rfou":"إيه، نعرفو","Ta3ref Kyoto?":"تعرف كيوتو؟","La, ma na3rafch":"لا، ما نعرفش","3omrek mchit lel Japon?":"عمرك مشيت للجابون؟","La, 3omri ma mchit":"لا، عمري ما مشيت","3omrek mchit l Paris?":"عمرك مشيت لباريس؟","Ey, marra wa7da":"إيه، مرّة وحدة","3omrek klit onigiri?":"عمرك كليت أونيغيري؟","La, chnowa hedha?":"لا، شنوّة هذا؟","3omrek klit sushi?":"عمرك كليت سوشي؟","Ey, klit marra":"إيه، كليت مرّة","3omrek chrabt matcha?":"عمرك شربت ماتشا؟","Ey, n7ebbou barcha!":"إيه، نحبّو برشا!","3omrek chift kimono?":"عمرك شفت كيمونو؟","Ey, fil teswira":"إيه، في التصويرة",
+"Win najjem nechri hedha?":"وين نجّم نشري هذا؟","Win najjem nechri el 5ait?":"وين نجّم نشري الخيط؟","Win najjem nechri puce?":"وين نجّم نشري بيس؟",
+"Lyoum fa9t fi sette w nos":"اليوم فقت في ستّة ونصّ","Kol nhar nfi9 fi sette":"كل نهار نفيق في ستّة","Nochrob 9ahwa fil sbe7":"نشرب قهوة في الصباح","Bech n9arri seb3a dorous lyoum":"باش نقرّي سبعة دروس اليوم","N9arri el yabani":"نقرّي الياباني","Bech nefter m3a s7abti":"باش نفطر مع صاحبتي","Lyoum 3andi barcha 5edma":"اليوم عندي برشا خدمة","Nrawa7 lel dar fil 5amsa":"نروّح للدار في الخمسة","Nat3achcha fil thmanya":"نتعشّى في الثمنية","Nor9od fil 7dach":"نرقد في الحداش","Ghodwa 3andi 3otla":"غدوة عندي عطلة","w nos · w rob3 · ghir rob3":"ونصّ، وربع، غير ربع","7dach · tna3ch":"حداش، طناش","Lyoum fa9t fi sette w nos, bech n9arri seb3a dorous, w bech nefter m3a s7abti":"اليوم فقت في ستّة ونصّ، باش نقرّي سبعة دروس، وباش نفطر مع صاحبتي","Wa9tech tfi9 3ada?":"وقتاش تفيق عادة؟",
+"awwel el bera7":"أوّل البارح","el bera7":"البارح","lyoum":"اليوم","ghodwa":"غدوة","ba3d ghodwa":"بعد غدوة","el jem3a elli fetet":"الجمعة اللي فاتت","el jem3a hedhi":"الجمعة هذي","el jem3a ejjeya":"الجمعة الجاية","el chhar elli fet":"الشهر اللي فات","el chhar hedha":"الشهر هذا","el chhar ejjey":"الشهر الجاي","el 3am elli fet":"العام اللي فات","el 3am hedha":"العام هذا","el 3am ejjey":"العام الجاي","tawa":"توّا","mel chwaya":"من شويّة","ba3d":"بعد","kol nhar":"كل نهار","el sbe7 · el dhohr · el 3chiya · el lil":"الصباح، الظهر، العشيّة، الليل","ithnin · thletha · erb3a · 5mis · jem3a · sebt · a7ad":"الإثنين، الثلاثاء، الأربعاء، الخميس، الجمعة، السبت، الأحد",
+"kol jem3a":"كل جمعة","kol chhar":"كل شهر","kol 3am":"كل عام","kol sbe7 · kol lila":"كل صباح، كل ليلة",
+"taw taw":"توّا توّا",
+"el marra ejjeya":"المرّة الجاية","Marra o5ra!":"مرّة أخرى!",
+"Ken fama forsa":"كان فمّة فرصة","Ken fama forsa, nerja3 l Tounes":"كان فمّة فرصة، نرجع لتونس",
+"Enti sa7bti":"إنتي صاحبتي","Enti sa7bi":"إنتي صاحبي","Intouma s7abi":"إنتوما صحابي","Enti a3az sa7bti fi Tounes":"إنتي أعزّ صاحبتي في تونس","Far7ana elli 3andi sa7ba kifek":"فرحانة اللي عندي صاحبة كيفك",
+"Far7ana elli 3addit wa9t m3ak":"فرحانة اللي عدّيت وقت معاك","Far7ana elli 3addit wa9t m3akom":"فرحانة اللي عدّيت وقت معاكم","Dima far7ana ki nkoun m3ak":"ديما فرحانة كي نكون معاك",
+"Enti kif el princesse!":"إنتي كيف البرنسيس!","Enti kif el prince!":"إنتي كيف البرنس!",
+"Enti mezyena barcha!":"إنتي مزيانة برشا!","Dh7ektek behya!":"ضحكتك بهيّة!","3inik behyin!":"عينيك بهيين!","Enti dhakiya barcha!":"إنتي ذكيّة برشا!","Enti m5ad5a barcha!":"إنتي مخدّمة برشا!","Enti dima mbasma":"إنتي ديما مبسمة","3andek dhaw9 behi!":"عندك ذوق بهي!","Enti m3allma behya!":"إنتي معلّمة بهيّة!","Ma7lek!":"ما أحلاك!","Ta7ki bel yabani behi barcha!":"تحكي بالياباني بهي برشا!","Enti mta3 9alb!":"إنتي متاع قلب!","Ya3tik essa7a 3al mekla, bnina barcha!":"يعطيك الصحّة على الماكلة، بنينة برشا!",
+"3andek muscles behyin!":"عندك ميسكل بهيين!","Enti 9wi barcha!":"إنتي قوي برشا!","Tmachi lel salle?":"تمشي للسال؟","Kol nhar ta3mel sport?":"كل نهار تعمل سبور؟","Bdenek mrigel!":"بدنك مريڨل!",
+"Ta5dem barcha, tbarkallah!":"تخدم برشا، تبارك الله!","Ya3tik essa7a 3al 5edma!":"يعطيك الصحّة على الخدمة!",
+"Ta9ra barcha, tbarkallah!":"تقرا برشا، تبارك الله!","Zid haka, bech tnajja7!":"زيد هكّا، باش تنجّح!","Fhamt bel ser3a!":"فهمت بالسرعة!",
+"Lyoum zeda ta9ra barcha?":"اليوم زادة تقرا برشا؟","Lyoum zeda ta5dem?":"اليوم زادة تخدم؟","Ey, na5dem":"إيه، نخدم","Lyoum zeda 9rit barcha!":"اليوم زادة قريت برشا!",
+"Ana zeda n7ebb nemchi!":"أنا زادة نحبّ نمشي!","Ana zeda!":"أنا زادة!","Ana zeda nchouf haka":"أنا زادة نشوف هكّا","3andek el 7a9":"عندك الحقّ","Ana mouch m3ak":"أنا موش معاك","Ana zeda ma n7ebbch":"أنا زادة ما نحبّش",
+"Nadhonn elli ...":"نظنّ اللي ...","Nadhonn elli bech tetsabb el mtar":"نظنّ اللي باش تتصبّ المطر","Nadhonn elli hiya behya":"نظنّ اللي هيّ بهيّة","Nchouf elli enti 3andek el 7a9":"نشوف اللي إنتي عندك الحقّ","Ma nadhonnech":"ما نظنّش","Chnowa t9oul?":"شنوّة تقول؟",
+"9al elli ...":"قال اللي ...","9alet elli bech tji ghodwa":"قالت اللي باش تجي غدوة","9al elli el atelier behi barcha":"قال اللي الأتولييه بهي برشا","9alou elli el mekla bnina":"قالو اللي الماكلة بنينة","9oultlek elli ...":"قلتلك اللي ...","Chnowa 9al?":"شنوّة قال؟",
+"Sodfa!":"صدفة!","Ya sodfa, chnowa ta3mel hna?":"يا صدفة، شنوّة تعمل هنا؟","Ana zeda! Sodfa!":"أنا زادة! صدفة!","Eddenya sghira!":"الدنيا صغيرة!",
+"Mektoub? Hhh":"مكتوب؟ ههه","Mouch sodfa, mektoub!":"موش صدفة، مكتوب!",
+"Mektoub! Hhh":"مكتوب! ههه",
+"3aychek!":"عيشك!","Saha!":"صحّة!","Yezzi!":"يزّي!","Ya5i chbik?":"ياخي شبيك؟","Ya3ni ...":"يعني ...","Fissa!":"فيسع!","Chwaya chwaya":"شويّة شويّة","Normal":"نورمال","Wallahi?":"والله؟","Bel 7a9?":"بالحقّ؟","Tfadhel":"تفضّل","3la rasi!":"على راسي!","Rabbi m3ak":"ربّي معاك","Bslama!":"بالسلامة!","Ya 7asra!":"يا حسرة!","Ma3lich, mektoub":"معليش، مكتوب","Behi behi":"بهي بهي",
+"Chnowa t7ebb tochrob?":"شنوّة تحبّ تشرب؟","3tini capucin, 3aychek":"عطيني كابوسان، عيشك","3tini direct":"عطيني ديراكت","N7ebb tey bel bondo9":"نحبّ تاي بالبندق","Bla sokkor, 3aychek":"بلا سكّر، عيشك","Chwaya sokkor":"شويّة سكّر","Dabbouza ma, 3aychek":"دبّوزة ماء، عيشك","Famma wifi?":"فمّا ويفي؟","Chnowa el code mta3 el wifi?":"شنوّة الكود متاع الويفي؟","Najjem n93ed hna?":"نجّم نقعد هنا؟","L'addition, 3aychek":"لاديسيون، عيشك","Tawla l jouj, 3aychek":"طاولة لجوج، عيشك","Najjem nchouf el menu?":"نجّم نشوف المنيو؟","Chnowa tnasa7ni?":"شنوّة تنصحني؟","Chnowa el spécialité mta3kom?":"شنوّة السبيسياليتي متاعكم؟","N7ebb couscous bel 7out":"نحبّ كسكسي بالحوت","Mouch 7ar barcha, 3aychek":"موش حارّ برشا، عيشك","Ma nekelch l7am":"ما ناكلش اللحم","Fih l7am?":"فيه اللحم؟","Bnin barcha!":"بنين برشا!","Chba3t, 3aychek":"شبعت، عيشك","Najjem n5alles bel carte?":"نجّم نخلّص بالكارت؟","Ya3tikom essa7a, kol chay kan behi":"يعطيكم الصحّة، كل شي كان بهي","9addech?":"قدّاش؟","Ghali barcha!":"غالي برشا!","Na99es chwaya?":"نقّص شويّة؟","Na3tik 20 dinar":"نعطيك عشرين دينار","Akher soum?":"آخر سوم؟","Behi, n5ou":"بهي، نخوه","Nchouf bark, 3aychek":"نشوف برك، عيشك","Famma lawn e5or?":"فمّا لون آخر؟","Famma 9yas akbar?":"فمّا قياس أكبر؟","Najjem nlabsou?":"نجّم نلبسو؟","3tini sachet, 3aychek":"عطيني ساشي، عيشك","Hedha cadeau":"هذا كادو",
+"Kifech fet nharek?":"كيفاش فات نهارك؟","Fet behi, el 7amdoulillah! W enti?":"فات بهي، الحمد لله! وإنتي؟","Chnowa bech ta3mel ba3d el 5edma?":"شنوّة باش تعمل بعد الخدمة؟","Bech nochrob tey bel bondo9 w nerta7":"باش نشرب تاي بالبوندق ونرتاح","Bon courage fil 5edma!":"بون كوراج في الخدمة!","Merci, w enti zeda!":"مرسي، وإنتي زادة!","Tmatta3!":"تمتّع!","Ya3tik essa7a!":"يعطيك الصحّة!",
+"Yalla nebdew":"يلّا نبداو","O93dou, brabi":"اقعدو، بربّي","Choufou haka":"شوفو هكّا","Esm3ou":"اسمعو","Hedha / Hedhi":"هذا، هذي","Kol wa7ed":"كل واحد","5oudhou wa7da":"خوذو وحدة","Lyoum bech na3mlou…":"اليوم باش نعملو","Ektbou esmkom":"اكتبو اسمكم","9oussou":"قصّو","Etwiw el werqa":"اطويو الورقة","Lass9ou hna":"لصّقو هنا","A5tarou el lawn":"اختارو اللون","Bechwaya":"بشويّة","Estannew chwaya":"استنّاو شويّة","3awdou":"عاودو","Kammlou":"كمّلو","Kammeltou?":"كمّلتو؟","A3tini":"أعطيني",
+"Behi!":"بهي!","Behi barcha!":"بهي برشا!","Hayel!":"هايل!","Bravo 3likom!":"برافو عليكم!","Mriguel!":"مريقل!","Ma3lich":"ماعليش","Mouch mochkla":"موش مشكلة","Ya3tikom essa7a":"يعطيكم الصحّة",
+"Enti dhrifa barcha!":"إنتي ظريفة برشا!","9albek abyedh":"قلبك أبيض","Lebsetek behya barcha lyoum!":"لبستك بهيّة برشا اليوم!","Lebsetek classe!":"لبستك كلاس!","Coiffure mta3ek behya lyoum!":"كوافير متاعك بهيّة اليوم!","Sabbatek behi barcha!":"صبّاطك بهي برشا!","Ya3jebni el lawn!":"يعجبني اللون!","Bsa7tek!":"بصحّتك!",
+"Fhemtou?":"فهمتو؟","Fhemt":"فهمت","Ma fhemtech":"ما فهمتش","3awed, brabi":"عاود، بربّي","Famma as2la?":"فمّا أسئلة؟","Chnowa?":"شنوّة؟","Kifech?":"كيفاش؟","Win?":"وين؟","Te7kiw bel fransi?":"تحكيو بالفرنساوي؟","Sama7ni":"سامحني",
+"Wa7ed":"واحد","Zouz":"زوز","Tletha":"ثلاثة","Arb3a":"أربعة","5omsa":"خمسة","Setta":"ستّة","Sab3a":"سبعة","Thmanya":"ثمنية","Tes3a":"تسعة","3achra":"عشرة",
+"A7mer":"أحمر","Ak7el":"أكحل","Abyedh":"أبيض","Azra9":"أزرق","A5dher":"أخضر","Asfer":"أصفر","Rose":"روز","Werqa":"ورقة","M9ass":"مقصّ","Stylo":"ستيلو","Colle":"كول","5ait":"خيط"
+};
+const sp=t=>AR[t]?`<button class="spk" data-say="${esc(t)}" aria-label="お手本を聞く" title="お手本を聞く">🔊</button>`:"";
+const canRec=!!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder);
+const rc=t=>canRec&&AR[t]?`<span class="recbox"><button class="spk mic" data-rec="${esc(t)}" aria-label="自分の声を録音" title="録音（最大6秒）">🎙</button><button class="spk" data-play="${esc(t)}" aria-label="自分の声を聞く" title="自分の声を聞く" ${recs[t]?"":"hidden"}>▶</button></span>`:"";
+const recs={};
+
+// ---------- Verbs ----------
+const PERS=[["ena","私","آنا"],["enti","あなた","إنتي"],["howa","彼","هو"],["hiya","彼女","هي"],["a7na","私たち","أحنا"],["entouma","あなたたち","إنتوما"],["homa","彼ら","هوما"]];
+// pres = 今・いつも, past = 過去, ap/aq = the same in Arabic script (for the voice only), imp = 命令形 [1人に, みんなに]
+const VERBS=[
+ {v:"kteb",ja:"書く",fr:"écrire",pres:"nekteb tekteb yekteb tekteb nektbou tektbou yektbou",past:"ktebt ktebt kteb ketbet ktebna ktebtou ketbou",ap:"نكتب تكتب يكتب تكتب نكتبو تكتبو يكتبو",aq:"كتبت كتبت كتب كِتْبِتْ كتبنا كتبتو كتبو",imp:["ekteb","ektbou"],ex:["Ektbou esmkom","名前を書いてください"]},
+ {v:"9ra",ja:"読む・勉強する",fr:"lire / étudier",pres:"n9ra t9ra y9ra t9ra n9raw t9raw y9raw",past:"9rit 9rit 9ra 9rat 9rina 9ritou 9raw",ap:"نقرا تقرا يقرا تقرا نقراو تقراو يقراو",aq:"قريت قريت قرا قرات قرينا قريتو قراو",imp:["a9ra","a9raw"],ex:["Bon courage fil 9raya!","勉強頑張ってね！"]},
+ {v:"fhem",ja:"わかる",fr:"comprendre",pres:"nefhem tefhem yefhem tefhem nefhmou tefhmou yefhmou",past:"fhemt fhemt fhem fehmet fhemna fhemtou fehmou",ap:"نفهم تفهم يفهم تفهم نفهمو تفهمو يفهمو",aq:"فهمت فهمت فهم فِهْمِتْ فهمنا فهمتو فهمو",imp:["efhem","efhmou"],ex:["Ma fhemtech","わかりませんでした"]},
+ {v:"3mel",ja:"する・作る",fr:"faire",pres:"na3mel ta3mel ya3mel ta3mel na3mlou ta3mlou ya3mlou",past:"3malt 3malt 3mal 3amlet 3malna 3maltou 3amlou",ap:"نعمل تعمل يعمل تعمل نعملو تعملو يعملو",aq:"عملت عملت عمل عِمْلِتْ عملنا عملتو عملو",imp:["a3mel","a3mlou"],ex:["Lyoum bech na3mlou omamori","今日はお守りを作ります"]},
+ {v:"t3allem",ja:"学ぶ",fr:"apprendre",pres:"nat3allem tat3allem yat3allem tat3allem nat3allmou tat3allmou yat3allmou",past:"t3allemt t3allemt t3allem t3allmet t3allemna t3allemtou t3allmou",ap:"نتعلّم تتعلّم يتعلّم تتعلّم نتعلّمو تتعلّمو يتعلّمو",aq:"تعلّمت تعلّمت تعلّم تعلّمِتْ تعلّمنا تعلّمتو تعلّمو",imp:["t3allem","t3allmou"],ex:["Ena nat3allem tounsi","チュニジア語を勉強中です"]},
+ {v:"7kee",ja:"話す",fr:"parler",pres:"ne7ki te7ki ye7ki te7ki ne7kiw te7kiw ye7kiw",past:"7kit 7kit 7ka 7kat 7kina 7kitou 7kew",ap:"نحكي تحكي يحكي تحكي نحكيو تحكيو يحكيو",aq:"حكيت حكيت حكى حكات حكينا حكيتو حكاو",imp:["e7ki","e7kiw"],ex:["Te7kiw bel fransi?","フランス語を話せますか？"]},
+ {v:"chef",ja:"見る・会う",fr:"voir",pres:"nchouf tchouf ychouf tchouf nchoufou tchoufou ychoufou",past:"chift chift chef chefet chifna chiftou chefou",ap:"نشوف تشوف يشوف تشوف نشوفو تشوفو يشوفو",aq:"شفت شفت شاف شافت شفنا شفتو شافو",imp:["chouf","choufou"],ex:["Nchoufek ghodwa!","また明日ね！"]},
+ {v:"mcha",ja:"行く",fr:"aller",pres:"nemchi temchi yemchi temchi nemchiw temchiw yemchiw",past:"mchit mchit mcha mchet mchina mchitou mchew",ap:"نمشي تمشي يمشي تمشي نمشيو تمشيو يمشيو",aq:"مشيت مشيت مشى مشات مشينا مشيتو مشاو",imp:["emchi","emchiw"],ex:["Mchit l Bnzart","ビゼルトに行きました"]},
+ {v:"ja",ja:"来る",fr:"venir",pres:"nji tji yji tji njiw tjiw yjiw",past:"jit jit ja jet jina jitou jew",ap:"نجي تجي يجي تجي نجيو تجيو يجيو",aq:"جيت جيت جا جات جينا جيتو جاو",imp:["ija","ijiw"],ex:["Jit l 5edma","仕事で来ました"]},
+ {v:"kla",ja:"食べる",fr:"manger",pres:"nekel tekel yekel tekel neklou teklou yeklou",past:"klit klit kla klet klina klitou klew",ap:"ناكل تاكل ياكل تاكل ناكلو تاكلو ياكلو",aq:"كليت كليت كلا كلات كلينا كليتو كلاو",imp:["kol","koulou"],ex:["Klit kosksi","クスクスを食べました"]},
+ {v:"chreb",ja:"飲む",fr:"boire",pres:"nochrob tochrob yochrob tochrob nochorbou tochorbou yochorbou",past:"chrabt chrabt chrab charbet chrabna chrabtou charbou",ap:"نشرب تشرب يشرب تشرب نشربو تشربو يشربو",aq:"شربت شربت شرب شِرْبِتْ شربنا شربتو شربو",imp:["ochrob","ochorbou"],ex:["Bech nochrob tey bel bondo9","松の実のお茶を飲みます"]},
+ {v:"7abb",ja:"好き・〜したい",fr:"aimer / vouloir",pres:"n7ebb t7ebb y7ebb t7ebb n7ebbou t7ebbou y7ebbou",past:"7abbit 7abbit 7abb 7abbet 7abbina 7abbitou 7abbou",ap:"نحبّ تحبّ يحبّ تحبّ نحبّو تحبّو يحبّو",aq:"حبّيت حبّيت حبّ حبّت حبّينا حبّيتو حبّو",imp:["—","—"],ex:["N7ebb Tounes barcha","チュニジアが大好き"]},
+ {v:"9ass",ja:"切る",fr:"couper",pres:"n9oss t9oss y9oss t9oss n9ossou t9ossou y9ossou",past:"9assit 9assit 9ass 9asset 9assina 9assitou 9assou",ap:"نقصّ تقصّ يقصّ تقصّ نقصّو تقصّو يقصّو",aq:"قصّيت قصّيت قصّ قصّت قصّينا قصّيتو قصّو",imp:["9oss","9ossou"],ex:["9ossou hna","ここを切ってください"]}
+];
+VERBS.forEach(V=>["pres","past","ap","aq"].forEach(k=>V[k]=V[k].split(" ")));
+const TENSES=[["past","過去","〜した"],["pres","今・いつも","〜する"],["prog","進行形","〜している"],["fut","未来","〜するつもり"]];
+const PROG=[["9a3da","قاعدة"],["9a3ed / 9a3da","قاعدة"],["9a3ed","قاعد"],["9a3da","قاعدة"],["9a3din","قاعدين"],["9a3din","قاعدين"],["9a3din","قاعدين"]];
+function vform(V,t,i){
+  const pr=V.pres[i],ap=V.ap[i];
+  const [tn,ar]= t==="past"?[V.past[i],V.aq[i]] : t==="pres"?[pr,ap] : t==="prog"?[PROG[i][0]+" "+pr,PROG[i][1]+" "+ap] : ["bech "+pr,"باش "+ap];
+  const key=PERS[i][0]+" "+tn; AR[key]=PERS[i][2]+" "+ar; return key;
+}
+let verbI=0, tense="past", vq=null;
+
+// ---------- Katakana reading (a rough guide made from the Arabizi spelling) ----------
+const KO={capucin:"カピュサン",direct:"ディレクト",wifi:"ウィフィ",code:"コード",menu:"メニュ",spécialité:"スペシャリテ",couscous:"クスクス",carte:"カルト",dinar:"ディナール",sachet:"サシェ",cadeau:"カドー","l'addition":"ラディシオン",normal:"ノルマル",muscles:"ミュスクル",salle:"サル",sport:"スポール",princesse:"プランセス",prince:"プランス",puce:"ピュス",kyoto:"キョウト",paris:"パリ",sushi:"スシ",matcha:"マッチャ",carta:"カルタ","marque":"マルク",page:"パージュ",bon:"ボン",courage:"クラージュ",merci:"メルシ",classe:"クラス",coiffure:"コワフュール",atelier:"アトリエ",stylo:"スティロ",colle:"コル",rose:"ローズ",bravo:"ブラヴォ",japon:"ジャポン","tchéquie":"チェキ",cap:"カップ",angela:"アンジェラ",moral:"モラル",omamori:"オマモリ",eri:"エリ",brik:"ブリック",kosksi:"コスクシ",souk:"スーク",inchallah:"インシャッラー","7amdoulillah":"ハムドゥリッラー",tounes:"トゥーネス",tounsi:"トゥンシ",sidi:"スィディ",bou:"ブ",said:"サイード"};
+const KR={"":["ア","イ","ウ","エ","オ",""],"3":["ア","イ","ウ","エ","オ","ア"],"2":["ア","イ","ウ","エ","オ",""],
+k:["カ","キ","ク","ケ","コ","ク"],"9":["カ","キ","ク","ケ","コ","ク"],q:["カ","キ","ク","ケ","コ","ク"],c:["カ","シ","ク","セ","コ","ク"],
+g:["ガ","ギ","グ","ゲ","ゴ","グ"],gh:["ガ","ギ","グ","ゲ","ゴ","グ"],
+s:["サ","スィ","ス","セ","ソ","ス"],th:["サ","スィ","ス","セ","ソ","ス"],
+ch:["シャ","シ","シュ","シェ","ショ","シュ"],z:["ザ","ズィ","ズ","ゼ","ゾ","ズ"],dh:["ザ","ズィ","ズ","ゼ","ゾ","ズ"],
+j:["ジャ","ジ","ジュ","ジェ","ジョ","ジュ"],t:["タ","ティ","トゥ","テ","ト","ト"],d:["ダ","ディ","ドゥ","デ","ド","ド"],
+n:["ナ","ニ","ヌ","ネ","ノ","ン"],h:["ハ","ヒ","フ","ヘ","ホ","フ"],"7":["ハ","ヒ","フ","ヘ","ホ","フ"],"5":["ハ","ヒ","フ","ヘ","ホ","フ"],
+f:["ファ","フィ","フ","フェ","フォ","フ"],b:["バ","ビ","ブ","ベ","ボ","ブ"],p:["パ","ピ","プ","ペ","ポ","プ"],m:["マ","ミ","ム","メ","モ","ム"],
+y:["ヤ","イ","ユ","イェ","ヨ","イ"],r:["ラ","リ","ル","レ","ロ","ル"],l:["ラ","リ","ル","レ","ロ","ル"],w:["ワ","ウィ","ウ","ウェ","ウォ","ウ"],v:["ヴァ","ヴィ","ヴ","ヴェ","ヴォ","ヴ"]};
+const KV={a:0,i:1,u:2,e:3,"é":3,o:4};
+function kanaWord(w){
+  if(KO[w])return KO[w];
+  let o="",i=0;
+  const vow=j=>w.startsWith("ou",j)?[2,2]:(w[j] in KV?[KV[w[j]],1]:null);
+  while(i<w.length){
+    const v=vow(i); if(v){o+=KR[""][v[0]];i+=v[1];continue}
+    const c=["ch","gh","th","dh"].find(d=>w.startsWith(d,i))||w[i];
+    if(!KR[c]){o+=c;i++;continue}
+    const j=i+c.length;
+    if(c.length===1&&w[j]===c&&c!=="2"&&c!=="3"){o+=(c==="n"||c==="m")?"ン":"ッ";i=j;continue}
+    const nv=vow(j); if(nv){o+=KR[c][nv[0]];i=j+nv[1]}else{o+=KR[c][5];i=j}
+  }
+  return o;
+}
+const kana=t=>String(t).toLowerCase().split(/([a-zéè0-9]+)/).map((x,i)=>i%2?kanaWord(x):x.replace(/\s+/g," ")).join("");
+const kn=t=>`<div class="kana">${esc(kana(t))}</div>`;
+
+const LETTERS = [
+ ["3","ع","喉の奥をギュッと締めて出す「ア」。日本語にない音。","Ya3tik, 3awed"],
+ ["7","ح","息を強く吐く、かすれた「ハ」。寒い手に息を吹きかける感じ。","Mar7ba, 7amdoulillah"],
+ ["5","خ","ドイツ語の Bach の「ハ゛」。痰を切るような音。","5oudhou, 5omsa"],
+ ["9","ق","喉のずっと奥で出す「ク」。","9oussou, Azra9"],
+ ["gh","غ","フランス語の r とほぼ同じ！ Paris の r。","ghodwa（明日）"],
+ ["ch","ش","フランス語の ch と同じ「シュ」。","Chouf, barcha"],
+ ["dh","ذ","英語 this の th。","Hedha, 5oudhou"],
+ ["e","—","軽くあいまいな「ェ」。フランス語の le の e に近い。","Behi, Esmi"]
+];
+
+// ---------- State ----------
+const DAY=86400000, GAP=[0,1,2,4,7,15,30], KEY="tn-workshop-v1";
+const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+let S={cards:{},ok:{},log:{}};
+try{const r=localStorage.getItem(KEY);if(r)S={...S,...JSON.parse(r)}}catch(e){}
+let db=null,docRef=null,saveT=null,saving=false,dirty=false;
+const $=s=>document.querySelector(s), app=$("#app"), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(!docRef)return; dirty=true; clearTimeout(saveT); saveT=setTimeout(flush,800);
+}
+async function flush(){
+  if(saving||!dirty||!docRef)return; saving=true; dirty=false;
+  try{await docRef.set(JSON.parse(JSON.stringify(S)));$("#status").textContent="進み具合は保存されています（どの端末からでも続きができます）。"}
+  catch(e){$("#status").textContent="クラウド保存に失敗しました。この端末には保存されています。"}
+  saving=false; if(dirty)flush();
+}
+
+// ---------- Practice logic ----------
+const learned=id=>(S.cards[id]?.box||0)>=3;
+function dueList(){
+  const t=today(), due=ALL.filter(p=>S.cards[p.id]&&S.cards[p.id].due<=t);
+  const fresh=ALL.filter(p=>!S.cards[p.id]);
+  const newToday=S.log[t]?.new||0;
+  return due.concat(fresh.slice(0,Math.max(0,6-newToday))).slice(0,12);
+}
+let session=null;
+
+// ---------- Views ----------
+let view="home", unitId=null;
+function go(v,u){view=v;unitId=u??null;render();scrollTo({top:0,behavior:"smooth"})}
+
+function render(){
+  const cur=view==="unit"?"units":view==="practice"?"home":view;
+  document.querySelectorAll("nav button").forEach(b=>b.dataset.v===cur?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+  ({home,units,unit,practice,sheet,guide,verbs})[view]();
+}
+
+function home(){
+  const list=dueList(), n=ALL.filter(p=>learned(p.id)).length, streak=countStreak();
+  app.innerHTML=`
+  <section class="today">
+    <div class="small">今日の練習</div>
+    <div><span class="big">${list.length}</span> フレーズ</div>
+    <p style="margin:0">${list.length?"5〜10分で終わります。わからなくても大丈夫、忘れたものはまた出てきます。":"今日の分はおしまい！ おつかれさま。明日また会いましょう。"}</p>
+    <div><button class="btn" id="startP" ${list.length?"":"disabled"}>練習をはじめる</button></div>
+  </section>
+  <div class="units" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+    <div class="unit"><span class="small">覚えたフレーズ</span><b>${n} / ${ALL.length}</b><div class="bar"><i style="width:${n/ALL.length*100}%"></i></div></div>
+    <div class="unit"><span class="small">連続練習</span><b>${streak} 日</b><span class="small">毎日少しずつが一番の近道</span></div>
+  </div>
+  <div class="notice">⚠ このフレーズは Claude が作った下書きです。ワークショップの前に、チュニジアの方に一度チェックしてもらってください。確認できたものは「場面別」で <b>確認済み</b> にできます（${Object.keys(S.ok).filter(k=>S.ok[k]).length} / ${ALL.length} 確認済み）。</div>`;
+  $("#startP")?.addEventListener("click",()=>{session={list:dueList(),i:0,shown:false,done:0};go("practice")});
+}
+function countStreak(){let s=0,d=new Date();for(;;){const k=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();if(S.log[k]?.n){s++;d.setDate(d.getDate()-1)}else break}return s}
+
+function units(){
+  app.innerHTML=`<h2>場面別フレーズ</h2><div class="units">${UNITS.map(u=>{const k=u.items.filter(p=>learned(p.id)).length;return`
+   <button class="unit" data-u="${u.id}"><b>${esc(u.title)}</b><span class="small">${esc(u.desc)} · ${u.items.length}個</span><div class="bar"><i style="width:${k/u.items.length*100}%"></i></div></button>`}).join("")}</div>`;
+  app.querySelectorAll("[data-u]").forEach(b=>b.addEventListener("click",()=>go("unit",b.dataset.u)));
+}
+
+function unit(){
+  const u=UNITS.find(x=>x.id===unitId);
+  app.innerHTML=`<button class="back" id="bk">← 場面一覧へ</button><h2>${esc(u.title)}</h2>
+  ${u.items.map(p=>`<div class="ph"><div><div class="ar">${esc(p.tn)}${sp(p.tn)}${p.qa?"":rc(p.tn)}</div>${kn(p.tn)}<div>${esc(p.ja)}</div><div class="fr">🇫🇷 ${esc(p.fr)}</div></div>
+   <button class="chk" data-ok="${p.id}" aria-pressed="${!!S.ok[p.id]}">${S.ok[p.id]?"✓ 確認済み":"未確認"}</button>
+   ${p.ans?`<div class="ans">${p.qa?"答え":"返事の例"}: <span class="ar">${esc(p.ans)}</span>${sp(p.ans)}${rc(p.ans)}${kn(p.ans)}<span class="small">${esc(p.ansJa)}</span></div>`:""}
+   ${p.n?`<div class="note">${esc(p.n)}</div>`:""}</div>`).join("")}`;
+  $("#bk").addEventListener("click",()=>go("units"));
+  app.querySelectorAll("[data-ok]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.ok;S.ok[id]=!S.ok[id];save();b.setAttribute("aria-pressed",S.ok[id]);b.textContent=S.ok[id]?"✓ 確認済み":"未確認"}));
+}
+
+function practice(){
+  if(!session||session.i>=session.list.length){
+    app.innerHTML=`<div class="card"><div class="big">🌸</div><div class="q">おつかれさま！</div><p>${session?.done||0} フレーズ練習しました。</p><div class="row"><button class="btn" id="hm">ホームへ</button></div></div>`;
+    $("#hm").addEventListener("click",()=>go("home"));return;
+  }
+  const p=session.list[session.i], isNew=!S.cards[p.id];
+  app.innerHTML=`<div class="prog">${session.i+1} / ${session.list.length}${isNew?" · 新しいフレーズ":""}</div>
+  <div class="card">
+  ${p.qa?`
+    <div class="small">こう聞かれたら、何と答える？</div>
+    <div class="a ar">${esc(p.tn)}${sp(p.tn)}</div>${kn(p.tn)}
+    ${session.shown?`<div class="q">${esc(p.ja)}</div><div class="small">答え</div><div class="a ar" style="color:var(--pink)">${esc(p.ans)}</div>${kn(p.ans)}<div class="small">${esc(p.ansJa)}</div>${prac(p.ans)}
+      <div class="row"><button class="btn ghost" id="no">まだ言えない</button><button class="btn pink" id="yes">言えた！</button></div>`
+     :`<p class="small">意味を考えて、答えを声に出してから見ましょう。</p><div class="row"><button class="btn" id="show">答えを見る</button></div>`}
+  `:`
+    <div class="small">チュニジア語で言うと？</div>
+    <div class="q">${esc(p.ja)}</div>
+    ${session.shown?`<div class="a ar">${esc(p.tn)}</div>${kn(p.tn)}<div class="small">🇫🇷 ${esc(p.fr)}</div>${p.ans?`<div class="small">返事の例: <b class="ar" style="color:var(--pink)">${esc(p.ans)}</b>${sp(p.ans)}<br>${esc(p.ansJa)}</div>`:""}${prac(p.tn)}${p.n?`<div class="note small" style="background:var(--pinkBg);border-radius:10px;padding:6px 10px;color:var(--ink)">${esc(p.n)}</div>`:""}
+      <div class="row"><button class="btn ghost" id="no">まだ言えない</button><button class="btn pink" id="yes">言えた！</button></div>`
+     :`<p class="small">声に出して言ってみてから、答えを見ましょう。</p><div class="row"><button class="btn" id="show">答えを見る</button></div>`}
+  `}
+  </div>`;
+  if(!session.shown)$("#show").addEventListener("click",()=>{session.shown=true;practice();$("#yes")?.focus()});
+  else{$("#yes").addEventListener("click",()=>grade(p,true));$("#no").addEventListener("click",()=>grade(p,false))}
+}
+function prac(t){
+  if(!AR[t])return"";
+  return `<div class="pr"><span>お手本</span>${sp(t)}${canRec?`<span>→ 録音</span>${rc(t)}<span>→ 聞き比べ</span>`:""}</div>`;
+}
+function grade(p,ok){
+  const t=today(), c=S.cards[p.id]||{box:0,due:t}, wasNew=!S.cards[p.id];
+  c.box=ok?Math.min(c.box+1,GAP.length-1):0; c.due=ok?addDays(GAP[c.box]):t;
+  S.cards[p.id]=c; S.log[t]=S.log[t]||{n:0,new:0}; S.log[t].n++; if(wasNew)S.log[t].new++;
+  if(!ok&&session.list.slice(session.i+1).indexOf(p)<0)session.list.push(p);
+  session.i++; session.shown=false; session.done++; save(); practice();
+}
+
+function sheet(){
+  app.innerHTML=`<h2>本番カンペ</h2><p class="small">ワークショップ中にスマホで見る用。大きな文字で、順番どおりに並べています。</p>
+  <div class="sheet">${UNITS.filter(u=>u.id!=="num").map(u=>`<h3>${esc(u.title)}</h3>${u.items.map(p=>`<div class="line"><span><span class="ar">${esc(p.tn)}${sp(p.tn)}</span>${kn(p.tn)}</span><span>${esc(p.ja)}${p.ans?`<br>→ <b class="ar" style="color:var(--pink)">${esc(p.ans)}</b>${sp(p.ans)}${kn(p.ans)}`:""}</span></div>`).join("")}`).join("")}
+  <h3>数字</h3><div class="line"><span class="ar" style="font-size:20px">${UNITS.find(u=>u.id==="num").items.map(p=>esc(p.ja+" "+p.tn)).join(" · ")}</span></div></div>`;
+}
+
+function verbs(){
+  if(vq)return verbQuiz();
+  const V=VERBS[verbI], T=TENSES.find(x=>x[0]===tense);
+  app.innerHTML=`<h2>動詞の活用</h2>
+  <p class="small">よく使う動詞です。チュニジア語では「あなた」は男女同じ形（enti）です。</p>
+  <div class="chips">${VERBS.map((x,i)=>`<button data-vi="${i}" aria-pressed="${i===verbI}"><span class="ar">${esc(x.v)}</span> ${esc(x.ja)}</button>`).join("")}</div>
+  <h3 style="margin:0 0 8px"><span class="ar" style="color:var(--blue);font-size:28px">${esc(V.v)}</span>　${esc(V.ja)} <span class="small">🇫🇷 ${esc(V.fr)}</span></h3>
+  <div class="chips t">${TENSES.map(([k,a,b])=>`<button data-t="${k}" aria-pressed="${k===tense}">${a}<span class="small" style="color:inherit">（${b}）</span></button>`).join("")}</div>
+  <table class="vt"><tbody>
+  ${PERS.map(([pn,pj],i)=>{const key=vform(V,tense,i);return`<tr><td style="width:7.5em"><span class="ar">${pn}</span> <span class="small">${esc(kana(pn))}</span><br><span class="small">${pj}</span></td><td class="ar">${esc(key.slice(pn.length+1))}${sp(key)}${kn(key.slice(pn.length+1))}</td></tr>`}).join("")}
+  </tbody></table>
+  ${tense==="prog"?`<p class="small">進行形は <b>9a3ed</b>（男性）/ <b>9a3da</b>（女性）/ <b>9a3din</b>（複数）＋ 今の形。エリさんが自分のことを言うときは <b>9a3da</b>。</p>`:""}
+  ${tense==="fut"?`<p class="small">未来は <b>bech</b> ＋ 今の形。「〜するつもり・これから〜する」。</p>`:""}
+  <div class="ph" style="margin-top:12px"><div><div class="small">命令形（〜して！）</div><div class="ar">${esc(V.imp[0])} <span class="small">1人に</span> · ${esc(V.imp[1])} <span class="small">みんなに</span></div></div></div>
+  <div class="ph"><div><div class="small">例文</div><div class="ar">${esc(V.ex[0])}</div><div>${esc(V.ex[1])}</div></div></div>
+  <div class="notice"><b>覚え方のコツ</b><br>
+  ・今の形の頭: 私は <b>n</b>-、あなた・彼女は <b>t</b>-、彼は <b>y</b>-。複数は最後に <b>-ou</b>（または <b>-w</b>）。<br>
+  ・過去の終わり: 私・あなた <b>-t</b>、彼女 <b>-et</b>、私たち <b>-na</b>、あなたたち <b>-tou</b>、彼ら <b>-ou</b>。<br>
+  ・「〜してもいい？」「〜したい」などの言い方は、場面別の<b>文型</b>にまとめてあります。<br>
+  ・否定は <b>ma … ch</b> ではさむ: <span class="ar">ma fhemtech</span>（わからなかった）、<span class="ar">ma nefhemch</span>（わからない）。</div>
+  <div class="row" style="justify-content:start;margin-top:20px"><button class="btn pink" id="vqStart">活用クイズ（10問）</button></div>`;
+  app.querySelectorAll("[data-vi]").forEach(b=>b.addEventListener("click",()=>{verbI=+b.dataset.vi;verbs()}));
+  app.querySelectorAll("[data-t]").forEach(b=>b.addEventListener("click",()=>{tense=b.dataset.t;verbs()}));
+  $("#vqStart").addEventListener("click",()=>{vq={i:0,ok:0,shown:false,qs:Array.from({length:10},()=>({v:Math.floor(Math.random()*VERBS.length),p:Math.floor(Math.random()*7),t:TENSES[Math.floor(Math.random()*4)][0]}))};verbs()});
+}
+function verbQuiz(){
+  if(vq.i>=vq.qs.length){
+    app.innerHTML=`<div class="card"><div class="big">🌸</div><div class="q">${vq.ok} / ${vq.qs.length} 言えました</div><p>言えなかったものは、表でもう一度見てみましょう。</p><div class="row"><button class="btn" id="vqEnd">動詞の表へ</button></div></div>`;
+    $("#vqEnd").addEventListener("click",()=>{vq=null;verbs()});return;
+  }
+  const q=vq.qs[vq.i],V=VERBS[q.v],[pn,pj]=PERS[q.p],T=TENSES.find(x=>x[0]===q.t),key=vform(V,q.t,q.p);
+  app.innerHTML=`<div class="prog">${vq.i+1} / ${vq.qs.length}</div><div class="card">
+   <div class="small">${T[1]}（${T[2]}）の形は？</div>
+   <div class="q"><span class="ar">${pn}</span>（${pj}）＋ <span class="ar">${esc(V.v)}</span>（${esc(V.ja)}）</div>
+   ${vq.shown?`<div class="a ar">${esc(key)}${sp(key)}</div>${kn(key)}
+     <div class="row"><button class="btn ghost" id="vqNo">まだ言えない</button><button class="btn pink" id="vqYes">言えた！</button></div>`
+    :`<p class="small">声に出して言ってから、答えを見ましょう。</p><div class="row"><button class="btn" id="vqShow">答えを見る</button></div>`}
+   <div><button class="back" id="vqQuit">やめる</button></div></div>`;
+  $("#vqQuit").addEventListener("click",()=>{vq=null;verbs()});
+  if(!vq.shown)$("#vqShow").addEventListener("click",()=>{vq.shown=true;verbQuiz()});
+  else{const nx=ok=>{if(ok)vq.ok++;vq.i++;vq.shown=false;verbQuiz()};$("#vqYes").addEventListener("click",()=>nx(true));$("#vqNo").addEventListener("click",()=>nx(false))}
+}
+
+function guide(){
+  app.innerHTML=`<h2>数字の文字と発音</h2><p>チュニジアの人はスマホでアラビア語をローマ字で書くとき、日本語にない音を<b>数字</b>で表します。フランス語がわかるエリさんなら、<b>gh</b> と <b>ch</b> はもう大丈夫です。</p>
+  <div class="guide">${LETTERS.map(([a,ar,ja,ex])=>`<div class="g"><div class="ar">${esc(a)}</div><div><div>${esc(ja)}</div><div class="small">アラビア文字: ${esc(ar)} · 例: <span class="ar">${esc(ex)}</span></div></div></div>`).join("")}</div>
+  <div class="notice">💡 チュニジア語には <b>merci, stylo, colle, rose, bravo</b> などフランス語がたくさん混ざっています。単語が出てこないときは、フランス語で言ってしまって大丈夫。ちゃんと通じます。</div>
+  <div class="notice">カタカナの読みは、ローマ字から自動で作った<b>目安</b>です。3・7・9・5 などの音はカタカナでは正確に書けません。正しい音は 🔊 で確かめてください。</div>
+  <div class="notice">🔊 お手本の音声はコンピューターの声です。<b>標準アラビア語に近い発音</b>なので、チュニジアの人の話し方とは違うところがあります。目安として使い、本物の発音はチュニジアの方の話し方を真似してください。</div>
+  <div class="notice">🎙 録音した自分の声は、この画面を閉じると消えます。どこにも送られず、保存もされません。点数はつけません。お手本と聞き比べて、長さやリズムが似ているかを自分の耳で確かめましょう。</div>`;
+}
+
+// ---------- Voice ----------
+let tts=null, lastBtn=null, mr=null;
+function mark(b){lastBtn?.classList.remove("on");lastBtn=b;b?.classList.add("on")}
+function browserSay(text){
+  try{const vs=speechSynthesis.getVoices(),v=vs.find(x=>/^ar/i.test(x.lang));
+    if(!v&&vs.length){$("#status").textContent="この端末にはアラビア語の声が入っていないため、お手本を再生できません。";mark(null);return}
+    const u=new SpeechSynthesisUtterance(text);u.lang=v?.lang||"ar";if(v)u.voice=v;u.rate=.8;u.onend=u.onerror=()=>mark(null);
+    speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){mark(null)}
+}
+function say(key,b){
+  const text=AR[key]; if(!text)return; mark(b);
+  if(tts)tts.speak(text,{language:"ar",rate:.8}).then(()=>mark(null),()=>browserSay(text));
+  else browserSay(text);
+}
+function playMine(key,b){if(!recs[key])return;mark(b);const a=new Audio(recs[key]);a.onended=a.onerror=()=>mark(null);a.play().catch(()=>mark(null))}
+async function record(key,b){
+  if(mr){mr.stop();return}
+  let stream;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}
+  catch(e){$("#status").textContent="マイクが使えません。スマホの Claude アプリでは使えないことがあります。パソコンのブラウザで試してください。";document.querySelectorAll("[data-rec]").forEach(x=>x.hidden=true);return}
+  const chunks=[]; mr=new MediaRecorder(stream);
+  b.classList.add("rec");b.textContent="⏹";b.setAttribute("aria-label","録音を止める");
+  mr.ondataavailable=e=>chunks.push(e.data);
+  mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());
+    if(recs[key])URL.revokeObjectURL(recs[key]);
+    recs[key]=URL.createObjectURL(new Blob(chunks,{type:mr.mimeType||"audio/webm"}));mr=null;
+    b.classList.remove("rec");b.textContent="🎙";b.setAttribute("aria-label","自分の声を録音");
+    const pb=b.parentElement.querySelector("[data-play]");if(pb){pb.hidden=false;playMine(key,pb)}};
+  mr.start(); setTimeout(()=>{if(mr&&mr.state==="recording")mr.stop()},6000);
+}
+app.addEventListener("click",e=>{
+  const b=e.target.closest("[data-say],[data-rec],[data-play]"); if(!b)return;
+  if(b.dataset.say!==undefined)say(b.dataset.say,b);
+  else if(b.dataset.rec!==undefined)record(b.dataset.rec,b);
+  else playMine(b.dataset.play,b);
+});
+(async()=>{try{const t=await window.claude?.use?.("tts");if(t)tts=t}catch(e){}})();
+
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.v)));
+render();
+
+// ---------- Cloud save (optional) ----------
+(async()=>{
+  try{
+    const c=window.claude; if(!c?.use)return;
+    const [d,u]=await Promise.all([c.use("db"),c.use("user")]);
+    if(!d||!u)return; const id=await u.id(); if(!id)return;
+    db=d; const ref=db.doc("data/users/"+id+"/progress");
+    const snap=await ref.get();
+    if(snap.exists){const v=snap.data();S={cards:{...S.cards,...(v.cards||{})},ok:{...S.ok,...(v.ok||{})},log:{...S.log,...(v.log||{})}};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
+    else if(snap.metadata?.fromCache)return;
+    docRef=ref; $("#status").textContent="進み具合は保存されています（どの端末からでも続きができます）。";
+    if(!snap.exists&&Object.keys(S.cards).length){dirty=true;flush()}
+  }catch(e){}
+})();
+}
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script>
+</body>
+</html>
