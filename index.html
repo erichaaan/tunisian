@@ -897,16 +897,16 @@ function practice(){
     <div class="a ar">${esc(p.tn)}${sp(p.tn)}</div>${kn(p.tn)}
     ${session.shown?`<div class="q">${esc(p.ja)}</div><div class="small">答え</div><div class="a ar" style="color:var(--pink)">${esc(p.ans)}</div>${kn(p.ans)}<div class="small">${esc(p.ansJa)}</div>${prac(p.ans)}
       <div class="row"><button class="btn ghost" id="no">まだ言えない</button><button class="btn pink" id="yes">言えた！</button></div>`
-     :`<p class="small">意味を考えて、答えを声に出してから見ましょう。</p><div class="row"><button class="btn" id="show">答えを見る</button></div>`}
+     :`<p class="small">意味を考えて、答えを声に出してから見ましょう。<br>「答えを見る」を押すと、お手本の音声が流れて、🔊 お手本と 🎙 録音のボタンが出ます。</p><div class="row"><button class="btn" id="show">答えを見る</button></div>`}
   `:`
     <div class="small">チュニジア語で言うと？</div>
     <div class="q">${esc(p.ja)}</div>
     ${session.shown?`<div class="a ar">${esc(p.tn)}</div>${kn(p.tn)}<div class="small">🇫🇷 ${esc(p.fr)}</div>${p.ans?`<div class="small">返事の例: <b class="ar" style="color:var(--pink)">${esc(p.ans)}</b>${sp(p.ans)}<br>${esc(p.ansJa)}</div>`:""}${prac(p.tn)}${p.n?`<div class="note small" style="background:var(--pinkBg);border-radius:10px;padding:6px 10px;color:var(--ink)">${esc(p.n)}</div>`:""}
       <div class="row"><button class="btn ghost" id="no">まだ言えない</button><button class="btn pink" id="yes">言えた！</button></div>`
-     :`<p class="small">声に出して言ってみてから、答えを見ましょう。</p><div class="row"><button class="btn" id="show">答えを見る</button></div>`}
+     :`<p class="small">声に出して言ってみてから、答えを見ましょう。<br>「答えを見る」を押すと、お手本の音声が流れて、🔊 お手本と 🎙 録音のボタンが出ます。</p><div class="row"><button class="btn" id="show">答えを見る</button></div>`}
   `}
   </div>`;
-  if(!session.shown)$("#show").addEventListener("click",()=>{session.shown=true;practice();$("#yes")?.focus()});
+  if(!session.shown)$("#show").addEventListener("click",()=>{session.shown=true;practice();$("#yes")?.focus();const k=p.qa?p.ans:p.tn;if(AR[k])say(k,app.querySelector(".pr [data-say]"))});
   else{$("#yes").addEventListener("click",()=>grade(p,true));$("#no").addEventListener("click",()=>grade(p,false))}
 }
 function prac(t){
