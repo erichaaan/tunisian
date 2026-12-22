@@ -59,6 +59,7 @@ h2{font-size:24px;margin:8px 0 12px;line-height:1.2}
 .chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px}
 .chips button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
 .chips.t button[aria-pressed=true]{background:var(--pink);border-color:var(--pink)}
+.gbox{background:var(--pinkBg);border-radius:16px;padding:12px 16px;margin:0 0 4px}.gbox p{margin:6px 0 8px;font-size:15px}.gf{font-size:18px;font-weight:600;margin-top:2px}.et{border-collapse:collapse;width:100%;font-size:15px}.et td{padding:3px 8px;border-top:1px dashed var(--line)}.et td.ar{font-weight:700;color:var(--blue)}
 .vt{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden}
 .vt td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
 .vt td.ar{font-size:20px;font-weight:700;color:var(--blue)}
@@ -742,6 +743,29 @@ function vform(V,t,i){
   const [tn,ar]= t==="past"?[V.past[i],V.aq[i]] : t==="pres"?[pr,ap] : t==="prog"?[PROG[i][0]+" "+pr,PROG[i][1]+" "+ap] : ["bech "+pr,"باش "+ap];
   const key=PERS[i][0]+" "+tn; AR[key]=PERS[i][2]+" "+ar; return key;
 }
+VERBS.forEach(V=>TENSES.forEach(([t])=>PERS.forEach((_,i)=>vform(V,t,i))));
+window.__AR=AR;
+// progressive: 9 rows (I / you split by gender)
+const P9=[["ena","私（女性）","آنا",0,"9a3da","قاعدة"],["ena","私（男性）","آنا",0,"9a3ed","قاعد"],["enti","あなた（女性）","إنتي",1,"9a3da","قاعدة"],["enti","あなた（男性）","إنتي",1,"9a3ed","قاعد"],["howa","彼","هو",2,"9a3ed","قاعد"],["hiya","彼女","هي",3,"9a3da","قاعدة"],["a7na","私たち","أحنا",4,"9a3din","قاعدين"],["entouma","あなたたち","إنتوما",5,"9a3din","قاعدين"],["homa","彼ら","هوما",6,"9a3din","قاعدين"]];
+function vrows(V,t){
+  if(t!=="prog")return PERS.map(([pn,pj],i)=>[pn,pj,vform(V,t,i)]);
+  return P9.map(([pn,pj,par,i,aux,auxar])=>{const key=pn+" "+aux+" "+V.pres[i];AR[key]=par+" "+auxar+" "+V.ap[i];return[pn,pj,key]});
+}
+VERBS.forEach(V=>vrows(V,"prog"));
+const TG={
+ past:{f:"動詞の過去形（<b>語尾</b>が「誰が」を表す）＝ 〜しました",
+  why:"過去形は、動詞の<b>最後</b>が人によって変わります。語尾だけで誰のことか分かるので、ena（私）などは省略できます。",
+  ends:[["私","-t","ktebt"],["あなた","-t","ktebt"],["彼","（なし）","kteb"],["彼女","-et","ketbet"],["私たち","-na","ktebna"],["あなたたち","-tou","ktebtou"],["彼ら","-ou","ketbou"]]},
+ pres:{f:"<b>n- / t- / y-</b> ＋ 動詞 （複数は最後に <b>-ou</b>）＝ 〜します・いつも〜します",
+  why:"今の形は、動詞の<b>頭</b>が人によって変わります。n- は私（私たち）、t- はあなた・彼女、y- は彼（彼ら）。習慣（毎日〜する）にも、これからすぐすることにも使います。",
+  ends:[["私","n-","nekteb"],["あなた","t-","tekteb"],["彼","y-","yekteb"],["彼女","t-","tekteb"],["私たち","n- … -ou","nektbou"],["あなたたち","t- … -ou","tektbou"],["彼ら","y- … -ou","yektbou"]]},
+ prog:{f:"<b>9a3ed / 9a3da</b> ＋ 動詞の現在形 ＝ 〜しているところです",
+  why:"<b>9a3ed</b> はもともと「座っている・その場にいる」という意味です。「〜しながらそこにいる」→「今〜しているところ」になります。9a3ed は男性、<b>9a3da</b> は女性、<b>9a3din</b> は複数。エリさんが自分のことを言うときは <b>9a3da</b> です。後ろの動詞は「今の形」のまま。"},
+ fut:{f:"<b>bech</b> ＋ 動詞の現在形 ＝ 〜するつもりです・これから〜します",
+  why:"<b>bech</b> は「〜するために・〜することになっている」という意味です。今の形の前に置くだけで未来になります。否定は <b>mouch bech</b> ＋ 今の形（〜するつもりはない）。",
+  ends:[["私","bech n-","bech nekteb"],["あなた","bech t-","bech tekteb"],["彼","bech y-","bech yekteb"],["彼女","bech t-","bech tekteb"],["私たち","bech n- … -ou","bech nektbou"],["あなたたち","bech t- … -ou","bech tektbou"],["彼ら","bech y- … -ou","bech yektbou"]]},
+};
+function tgBox(t){const g=TG[t];return`<div class="gbox"><div class="small">文法構造</div><div class="gf">${g.f}</div><p>${g.why}</p>${g.ends?`<div class="small">人称による変化（例: kteb 書く）</div><table class="et"><tbody>${g.ends.map(([a,b,c])=>`<tr><td>${a}</td><td><b>${b}</b></td><td class="ar">${c}</td></tr>`).join("")}</tbody></table>`:""}</div>`}
 let verbI=0, tense="past", vq=null;
 
 // ---------- Katakana reading (a rough guide made from the Arabizi spelling) ----------
@@ -911,11 +935,11 @@ function verbs(){
   <div class="chips">${VERBS.map((x,i)=>`<button data-vi="${i}" aria-pressed="${i===verbI}"><span class="ar">${esc(x.v)}</span> ${esc(x.ja)}</button>`).join("")}</div>
   <h3 style="margin:0 0 8px"><span class="ar" style="color:var(--blue);font-size:28px">${esc(V.v)}</span>　${esc(V.ja)} <span class="small">🇫🇷 ${esc(V.fr)}</span></h3>
   <div class="chips t">${TENSES.map(([k,a,b])=>`<button data-t="${k}" aria-pressed="${k===tense}">${a}<span class="small" style="color:inherit">（${b}）</span></button>`).join("")}</div>
+  ${tgBox(tense)}
+  <div class="small" style="margin:12px 0 6px">人称による変化（${esc(V.v)} ${esc(V.ja)}）</div>
   <table class="vt"><tbody>
-  ${PERS.map(([pn,pj],i)=>{const key=vform(V,tense,i);return`<tr><td style="width:7.5em"><span class="ar">${pn}</span> <span class="small">${esc(kana(pn))}</span><br><span class="small">${pj}</span></td><td class="ar">${esc(key.slice(pn.length+1))}${sp(key)}${kn(key.slice(pn.length+1))}</td></tr>`}).join("")}
+  ${vrows(V,tense).map(([pn,pj,key])=>{return`<tr><td style="width:7.5em"><span class="ar">${pn}</span> <span class="small">${esc(kana(pn))}</span><br><span class="small">${pj}</span></td><td class="ar">${esc(key.slice(pn.length+1))}${sp(key)}${kn(key.slice(pn.length+1))}</td></tr>`}).join("")}
   </tbody></table>
-  ${tense==="prog"?`<p class="small">進行形は <b>9a3ed</b>（男性）/ <b>9a3da</b>（女性）/ <b>9a3din</b>（複数）＋ 今の形。エリさんが自分のことを言うときは <b>9a3da</b>。</p>`:""}
-  ${tense==="fut"?`<p class="small">未来は <b>bech</b> ＋ 今の形。「〜するつもり・これから〜する」。</p>`:""}
   <div class="ph" style="margin-top:12px"><div><div class="small">命令形（〜して！）</div><div class="ar">${esc(V.imp[0])} <span class="small">1人に</span> · ${esc(V.imp[1])} <span class="small">みんなに</span></div></div></div>
   <div class="ph"><div><div class="small">例文</div><div class="ar">${esc(V.ex[0])}</div><div>${esc(V.ex[1])}</div></div></div>
   <div class="notice"><b>覚え方のコツ</b><br>
@@ -946,15 +970,14 @@ function verbQuiz(){
   else{const nx=ok=>{if(ok)vq.ok++;vq.i++;vq.shown=false;verbQuiz()};$("#vqYes").addEventListener("click",()=>nx(true));$("#vqNo").addEventListener("click",()=>nx(false))}
 }
 
-const GRAMMAR=[["1. 語順はフランス語と同じ", "「私は・食べる・クスクスを」の順番です。日本語とは逆に、<b>動詞が先</b>に来ます。", [["N7ebb el couscous", "私はクスクスが好き（好き・クスクスを）"], ["N9arri el yabani", "日本語を教えています（教える・日本語を）"]]], ["2.「です」はいらない", "「私は日本人です」は「私・日本人」だけでOK。<b>です・だ にあたる言葉はありません。</b>", [["Ena yabaniya", "私は日本人です（私・日本人）"], ["El 9ahwa behya", "コーヒーがおいしい（コーヒー・おいしい）"]]], ["3. 質問は語尾を上げるだけ", "ふつうの文の最後を<b>上げて言う</b>と質問になります。語順はそのまま。", [["Enti yabaniya?", "日本人ですか？"]]], ["4. 私・あなた・彼…", "<b>ena</b> 私 · <b>enti</b> あなた（男女同じ） · <b>howa</b> 彼 · <b>hiya</b> 彼女 · <b>a7na</b> 私たち · <b>intouma</b> あなたたち · <b>houma</b> 彼ら。<br>動詞の形で誰のことか分かるので、ふだんは<b>省略</b>してOK。", []], ["5. 女性形は -a をつける", "形容詞や「〜な人」は、女性なら<b>最後に a</b> をつけます。エリさんが自分のことを言うときは女性形です。", [["far7an → far7ana", "嬉しい（男 → 女）"], ["behi → behya", "いい・きれい（男 → 女）"]]], ["6.「の」は語尾でつける", "「私の〜」は単語の最後に <b>-i</b>、「あなたの〜」は <b>-ek</b>。長い単語やフランス語には <b>mta3</b>（〜の）を使います。", [["esmi · esmek", "私の名前 · あなたの名前"], ["el carta mta3i", "私のカード"]]], ["7.「ない」は ma … ch ではさむ", "動詞を <b>ma</b> と <b>ch</b> ではさみます（フランス語の ne … pas と同じ考え方）。動詞以外（形容詞など）は <b>mouch</b> を前に置きます。", [["Ma na3rafch", "知りません（ma ＋ na3raf ＋ ch）"], ["Mouch ghali", "高くない"]]], ["8. 動詞の時制", "<b>現在</b> n-（私）t-（あなた）y-（彼）で始まる形。<b>過去</b> 最後が -t（私・あなた）。<b>未来</b> bech ＋ 現在形。<b>進行形</b> 9a3ed/9a3da ＋ 現在形。くわしくは「動詞」タブで。", [["Nemchi · Mchit · Bech nemchi", "行く · 行った · 行くつもり"]]], ["9. 頼むとき（〜して）", "1人には動詞の形そのまま、<b>みんなには -ou</b> をつけます。ワークショップでは -ou の形をよく使います。", [["Ekteb · Ektbou", "書いて（1人に · みんなに）"]]], ["10. el は「その」", "名詞の前の <b>el</b> はフランス語の le / la にあたります。ch・t・s・n などの前では音がくっついて <b>ech-, et-, es-</b> のように聞こえます。", [["el werqa", "その紙"]]], ["11.「ある」と「持っている」", "<b>famma</b> = 〜がある・いる（il y a）。<b>3andi</b> = 私は〜を持っている（j'ai）。否定は <b>ma famma-ch</b> · <b>ma 3andi-ch</b>。", [["Famma wifi?", "Wi-Fiはある？"], ["3andi 5ou w o5t", "兄弟と姉妹がいます"]]], ["12. よく使う小さな言葉", "<b>fi</b> 〜で・〜に · <b>l</b> 〜へ · <b>men</b> 〜から · <b>m3a</b> 〜と · <b>b</b> 〜で（道具・言語） · <b>3la</b> 〜の上に・〜について · <b>w</b> そして · <b>walla</b> または · <b>ama</b> でも", [["Nekteb bel yabani", "日本語で書く（b ＋ el = bel）"]]]];
+const GRAMMAR=[["1. 語順はフランス語と同じ", "「私は・食べる・クスクスを」の順番です。日本語とは逆に、<b>動詞が先</b>に来ます。", [["N7ebb el couscous", "私はクスクスが好き（好き・クスクスを）"], ["N9arri el yabani", "日本語を教えています（教える・日本語を）"]], "主語 ＋ <b>動詞</b> ＋ 目的語（主語はよく省略）", null], ["2.「です」はいらない", "「私は日本人です」は「私・日本人」だけでOK。<b>です・だ にあたる言葉はありません。</b>", [["Ena yabaniya", "私は日本人です（私・日本人）"], ["El 9ahwa behya", "コーヒーがおいしい（コーヒー・おいしい）"]], "A ＋ B ＝ A は B です（です は入れない）", null], ["3. 質問は語尾を上げるだけ", "ふつうの文の最後を<b>上げて言う</b>と質問になります。語順はそのまま。", [["Enti yabaniya?", "日本人ですか？"]], "ふつうの文 ＋ <b>↗︎（語尾を上げる）</b> ＝ 〜ですか？", null], ["4. 私・あなた・彼…", "<b>ena</b> 私 · <b>enti</b> あなた（男女同じ） · <b>howa</b> 彼 · <b>hiya</b> 彼女 · <b>a7na</b> 私たち · <b>intouma</b> あなたたち · <b>houma</b> 彼ら。<br>動詞の形で誰のことか分かるので、ふだんは<b>省略</b>してOK。", [], "代名詞（主語）", [["私", "ena"], ["あなた", "enti（男女同じ）"], ["彼", "howa"], ["彼女", "hiya"], ["私たち", "a7na"], ["あなたたち", "intouma"], ["彼ら", "houma"]]], ["5. 女性形は -a をつける", "形容詞や「〜な人」は、女性なら<b>最後に a</b> をつけます。エリさんが自分のことを言うときは女性形です。", [["far7an → far7ana", "嬉しい（男 → 女）"], ["behi → behya", "いい・きれい（男 → 女）"]], "男性形 ＋ <b>-a</b> ＝ 女性形", [["嬉しい", "far7an → far7ana"], ["いい・きれい", "behi → behya"], ["日本人", "yabani → yabaniya"], ["上手", "chater → chatra"]]], ["6.「の」は語尾でつける", "「私の〜」は単語の最後に <b>-i</b>、「あなたの〜」は <b>-ek</b>。長い単語やフランス語には <b>mta3</b>（〜の）を使います。", [["esmi · esmek", "私の名前 · あなたの名前"], ["el carta mta3i", "私のカード"]], "名詞 ＋ <b>語尾</b> ／ 名詞 ＋ <b>mta3</b> ＋ 語尾 ＝ 〜の", [["私の", "-i（esmi）"], ["あなたの", "-ek（esmek）"], ["彼の", "-ou（esmou）"], ["彼女の", "-ha（esmha）"], ["私たちの", "-na（esmna）"], ["あなたたちの", "-kom（esmkom）"], ["彼らの", "-hom（esmhom）"]]], ["7.「ない」は ma … ch ではさむ", "動詞を <b>ma</b> と <b>ch</b> ではさみます（フランス語の ne … pas と同じ考え方）。動詞以外（形容詞など）は <b>mouch</b> を前に置きます。", [["Ma na3rafch", "知りません（ma ＋ na3raf ＋ ch）"], ["Mouch ghali", "高くない"]], "<b>ma</b> ＋ 動詞 ＋ <b>ch</b> ／ <b>mouch</b> ＋ 形容詞・名詞 ＝ 〜ない", [["わかる → わからない", "nefhem → ma nefhemch"], ["ある → ない", "famma → ma fammach"], ["高い → 高くない", "ghali → mouch ghali"]]], ["8. 動詞の時制", "<b>現在</b> n-（私）t-（あなた）y-（彼）で始まる形。<b>過去</b> 最後が -t（私・あなた）。<b>未来</b> bech ＋ 現在形。<b>進行形</b> 9a3ed/9a3da ＋ 現在形。くわしくは「動詞」タブで。", [["Nemchi · Mchit · Bech nemchi", "行く · 行った · 行くつもり"]], "過去 ＝ 語尾 ／ 現在 ＝ n- t- y- ＋ 動詞 ／ 未来 ＝ bech ＋ 現在形 ／ 進行 ＝ 9a3ed・9a3da ＋ 現在形", null], ["9. 頼むとき（〜して）", "1人には動詞の形そのまま、<b>みんなには -ou</b> をつけます。ワークショップでは -ou の形をよく使います。", [["Ekteb · Ektbou", "書いて（1人に · みんなに）"]], "動詞の命令形（1人）／ 命令形 ＋ <b>-ou</b>（みんな）＝ 〜して", [["書いて", "ekteb → ektbou"], ["切って", "9oss → 9ossou"], ["来て", "ija → ijiw"]]], ["10. el は「その」", "名詞の前の <b>el</b> はフランス語の le / la にあたります。ch・t・s・n などの前では音がくっついて <b>ech-, et-, es-</b> のように聞こえます。", [["el werqa", "その紙"]], "<b>el</b> ＋ 名詞 ＝ その〜（le / la）", null], ["11.「ある」と「持っている」", "<b>famma</b> = 〜がある・いる（il y a）。<b>3andi</b> = 私は〜を持っている（j'ai）。否定は <b>ma famma-ch</b> · <b>ma 3andi-ch</b>。", [["Famma wifi?", "Wi-Fiはある？"], ["3andi 5ou w o5t", "兄弟と姉妹がいます"]], "<b>famma</b> ＋ 名詞 ＝ 〜がある ／ <b>3and</b> ＋ 語尾 ＋ 名詞 ＝ 〜を持っている", [["私は持っている", "3andi"], ["あなたは持っている", "3andek"], ["彼は持っている", "3andou"], ["彼女は持っている", "3andha"], ["私たちは持っている", "3andna"]]], ["12. よく使う小さな言葉", "<b>fi</b> 〜で・〜に · <b>l</b> 〜へ · <b>men</b> 〜から · <b>m3a</b> 〜と · <b>b</b> 〜で（道具・言語） · <b>3la</b> 〜の上に・〜について · <b>w</b> そして · <b>walla</b> または · <b>ama</b> でも", [["Nekteb bel yabani", "日本語で書く（b ＋ el = bel）"]], "前置詞 ＋ 名詞（b ＋ el → bel、l ＋ el → lel、fi ＋ el → fil）", null]];
 function grammar(){
   app.innerHTML=`<h2>かんたん文法</h2><p>まずはこの12個だけで大丈夫。全部覚えなくても、フレーズを練習するうちに自然に分かってきます。</p>
-  ${GRAMMAR.map(([t,e,ex])=>`<section class="gr"><h3>${esc(t)}</h3><p>${e}</p>${ex.map(([tn,ja])=>`<div class="grx"><span class="ar">${esc(tn)}</span>${sp(tn)}<span class="small">${esc(ja)}</span></div>`).join("")}</section>`).join("")}
+  ${GRAMMAR.map(([t,e,ex,f,tb])=>`<section class="gr"><h3>${esc(t)}</h3><div class="gbox"><div class="small">文法構造</div><div class="gf">${f}</div>${tb?`<table class="et"><tbody>${tb.map(([a,b])=>`<tr><td>${a}</td><td class="ar">${b}</td></tr>`).join("")}</tbody></table>`:""}</div><p style="margin-top:8px">${e}</p>${ex.map(([tn,ja])=>`<div class="grx"><span class="ar">${esc(tn)}</span>${sp(tn)}<span class="small">${esc(ja)}</span></div>`).join("")}</section>`).join("")}
   <div class="notice">⚠ これは Claude がまとめた目安です。地域や人によって言い方が違うこともあります。</div>`;
 }
 function guide(){
-  const vv=arVoice();
-  app.innerHTML=`<div class="notice" style="margin-top:0">🔊 この端末のアラビア語の声：<b>${vv?esc(vv.name+" ("+vv.lang+")"):"見つかりません"}</b>${vv?"":"<br>iPhone：設定 → アクセシビリティ → 読み上げコンテンツ → 声 → アラビア語 から追加できます（無料）。"}<br><button class="spk" data-say="Aslema!" aria-label="試しに聞く">🔊</button> ← 押して音が出るか試せます</div><h2>数字の文字と発音</h2><p>チュニジアの人はスマホでアラビア語をローマ字で書くとき、日本語にない音を<b>数字</b>で表します。フランス語がわかるエリさんなら、<b>gh</b> と <b>ch</b> はもう大丈夫です。</p>
+  app.innerHTML=`<div class="notice" style="margin-top:0">🔊 お手本の音声はアプリの中に入っています。<br><button class="spk" data-say="Aslema!" aria-label="試しに聞く">🔊</button> ← 押して音が出るか試せます。出ないときは、<b>消音モードをオフ</b>にして<b>音量を上げて</b>ください。</div><h2>数字の文字と発音</h2><p>チュニジアの人はスマホでアラビア語をローマ字で書くとき、日本語にない音を<b>数字</b>で表します。フランス語がわかるエリさんなら、<b>gh</b> と <b>ch</b> はもう大丈夫です。</p>
   <div class="guide">${LETTERS.map(([a,ar,ja,ex])=>`<div class="g"><div class="ar">${esc(a)}</div><div><div>${esc(ja)}</div><div class="small">アラビア文字: ${esc(ar)} · 例: <span class="ar">${esc(ex)}</span></div></div></div>`).join("")}</div>
   <div class="notice">💡 チュニジア語には <b>merci, stylo, colle, rose, bravo</b> などフランス語がたくさん混ざっています。単語が出てこないときは、フランス語で言ってしまって大丈夫。ちゃんと通じます。</div>
   <div class="notice">カタカナの読みは、ローマ字から自動で作った<b>目安</b>です。3・7・9・5 などの音はカタカナでは正確に書けません。正しい音は 🔊 で確かめてください。</div>
@@ -981,12 +1004,22 @@ function browserSay(text){
     setTimeout(()=>{if(!started&&!speechSynthesis.speaking){mark(null);toast("音が出ないときは、消音モードをオフにして音量を上げてください。"+(v?"":" "+NOVOICE))}},2500);
   }catch(e){mark(null)}
 }
-try{speechSynthesis.getVoices();speechSynthesis.addEventListener("voiceschanged",()=>{if(view==="guide")guide()})}catch(e){}
+try{speechSynthesis.getVoices()}catch(e){}
+// Ready-made audio files (made once with a computer voice) so sound works on every device.
+const AB=8, abuf={}, ahash=t=>{let h=0;for(const c of t)h=(h+c.codePointAt(0))%AB;return h};
+const SILENT="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+const player=new Audio(); let clipCache={};
+function loadBucket(b){return abuf[b]??=fetch(`audio/a${b}.json`).then(r=>r.ok?r.json():{}).then(m=>(Object.assign(clipCache,m),m)).catch(()=>({}))}
+function fallbackSay(text){if(tts)tts.speak(text,{language:"ar",rate:.8}).then(()=>mark(null),()=>browserSay(text));else browserSay(text)}
+function playClip(d){player.src="data:audio/mp4;base64,"+d;player.onended=()=>mark(null);return player.play()}
 function say(key,b){
   const text=AR[key]; if(!text)return; mark(b);
-  if(tts)tts.speak(text,{language:"ar",rate:.8}).then(()=>mark(null),()=>browserSay(text));
-  else browserSay(text);
+  const d=clipCache[text];
+  if(d){playClip(d).catch(()=>{mark(null);toast("音が出ないときは、消音モードをオフにして音量を上げてください。")});return}
+  player.src=SILENT;player.play().catch(()=>{});
+  loadBucket(ahash(text)).then(()=>{const d=clipCache[text]; if(d)return playClip(d); throw 0}).catch(()=>fallbackSay(text));
 }
+setTimeout(()=>{for(let i=0;i<AB;i++)loadBucket(i)},4000);
 function playMine(key,b){if(!recs[key])return;mark(b);const a=new Audio(recs[key]);a.onended=a.onerror=()=>mark(null);a.play().catch(()=>mark(null))}
 async function record(key,b){
   if(mr){mr.stop();return}
