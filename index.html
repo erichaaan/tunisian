@@ -80,6 +80,7 @@ h2{font-size:24px;margin:8px 0 12px;line-height:1.2}
 .g{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}
 .g .ar{font-size:36px;font-weight:700;color:var(--blue);text-align:center}
 .notice{background:var(--pinkBg);border-radius:14px;padding:12px 16px;font-size:15px;margin-top:20px}
+#toast{position:fixed;left:12px;right:12px;bottom:16px;z-index:9;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-size:15px;box-shadow:0 6px 20px #0004;opacity:0;transform:translateY(20px);pointer-events:none;transition:.25s}#toast.show{opacity:1;transform:none}
 .status{font-size:13px;color:var(--soft);margin-top:24px;text-align:center}
 @media(max-width:600px){.sheet .line{grid-template-columns:1fr;gap:0}.ph{grid-template-columns:1fr}.chk{justify-self:start}}
 </style>
@@ -952,7 +953,8 @@ function grammar(){
   <div class="notice">⚠ これは Claude がまとめた目安です。地域や人によって言い方が違うこともあります。</div>`;
 }
 function guide(){
-  app.innerHTML=`<h2>数字の文字と発音</h2><p>チュニジアの人はスマホでアラビア語をローマ字で書くとき、日本語にない音を<b>数字</b>で表します。フランス語がわかるエリさんなら、<b>gh</b> と <b>ch</b> はもう大丈夫です。</p>
+  const vv=arVoice();
+  app.innerHTML=`<div class="notice" style="margin-top:0">🔊 この端末のアラビア語の声：<b>${vv?esc(vv.name+" ("+vv.lang+")"):"見つかりません"}</b>${vv?"":"<br>iPhone：設定 → アクセシビリティ → 読み上げコンテンツ → 声 → アラビア語 から追加できます（無料）。"}<br><button class="spk" data-say="Aslema!" aria-label="試しに聞く">🔊</button> ← 押して音が出るか試せます</div><h2>数字の文字と発音</h2><p>チュニジアの人はスマホでアラビア語をローマ字で書くとき、日本語にない音を<b>数字</b>で表します。フランス語がわかるエリさんなら、<b>gh</b> と <b>ch</b> はもう大丈夫です。</p>
   <div class="guide">${LETTERS.map(([a,ar,ja,ex])=>`<div class="g"><div class="ar">${esc(a)}</div><div><div>${esc(ja)}</div><div class="small">アラビア文字: ${esc(ar)} · 例: <span class="ar">${esc(ex)}</span></div></div></div>`).join("")}</div>
   <div class="notice">💡 チュニジア語には <b>merci, stylo, colle, rose, bravo</b> などフランス語がたくさん混ざっています。単語が出てこないときは、フランス語で言ってしまって大丈夫。ちゃんと通じます。</div>
   <div class="notice">カタカナの読みは、ローマ字から自動で作った<b>目安</b>です。3・7・9・5 などの音はカタカナでは正確に書けません。正しい音は 🔊 で確かめてください。</div>
@@ -963,12 +965,23 @@ function guide(){
 // ---------- Voice ----------
 let tts=null, lastBtn=null, mr=null;
 function mark(b){lastBtn?.classList.remove("on");lastBtn=b;b?.classList.add("on")}
+function toast(msg){let t=$("#toast");if(!t){t=document.createElement("div");t.id="toast";t.setAttribute("role","status");document.body.appendChild(t)}t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),6000)}
+function arVoice(){try{return speechSynthesis.getVoices().find(x=>/^ar/i.test(x.lang))}catch(e){return null}}
+const NOVOICE="アラビア語の声が見つかりません。iPhone：設定 → アクセシビリティ → 読み上げコンテンツ → 声 → アラビア語 で声を追加してください。消音モードもオフに。";
 function browserSay(text){
-  try{const vs=speechSynthesis.getVoices(),v=vs.find(x=>/^ar/i.test(x.lang));
-    if(!v&&vs.length){$("#status").textContent="この端末にはアラビア語の声が入っていないため、お手本を再生できません。";mark(null);return}
-    const u=new SpeechSynthesisUtterance(text);u.lang=v?.lang||"ar";if(v)u.voice=v;u.rate=.8;u.onend=u.onerror=()=>mark(null);
-    speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){mark(null)}
+  try{
+    if(!("speechSynthesis" in window)){toast("このブラウザは読み上げに対応していません。");mark(null);return}
+    const vs=speechSynthesis.getVoices(),v=arVoice();
+    if(!v&&vs.length){toast(NOVOICE);mark(null);return}
+    const u=new SpeechSynthesisUtterance(text);u.lang=v?.lang||"ar-SA";if(v)u.voice=v;u.rate=.8;
+    let started=false;u.onstart=()=>{started=true};
+    u.onend=()=>mark(null);u.onerror=e=>{mark(null);if(e.error!=="interrupted"&&e.error!=="canceled")toast(NOVOICE)};
+    if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();
+    speechSynthesis.resume();speechSynthesis.speak(u);
+    setTimeout(()=>{if(!started&&!speechSynthesis.speaking){mark(null);toast("音が出ないときは、消音モードをオフにして音量を上げてください。"+(v?"":" "+NOVOICE))}},2500);
+  }catch(e){mark(null)}
 }
+try{speechSynthesis.getVoices();speechSynthesis.addEventListener("voiceschanged",()=>{if(view==="guide")guide()})}catch(e){}
 function say(key,b){
   const text=AR[key]; if(!text)return; mark(b);
   if(tts)tts.speak(text,{language:"ar",rate:.8}).then(()=>mark(null),()=>browserSay(text));
