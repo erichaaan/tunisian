@@ -1006,10 +1006,11 @@ function browserSay(text){
 }
 try{speechSynthesis.getVoices()}catch(e){}
 // Ready-made audio files (made once with a computer voice) so sound works on every device.
+const AV="0e7a36c379";
 const AB=8, abuf={}, ahash=t=>{let h=0;for(const c of t)h=(h+c.codePointAt(0))%AB;return h};
 const SILENT="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
 const player=new Audio(); let clipCache={};
-function loadBucket(b){return abuf[b]??=fetch(`audio/a${b}.json`).then(r=>r.ok?r.json():{}).then(m=>(Object.assign(clipCache,m),m)).catch(()=>({}))}
+function loadBucket(b){return abuf[b]??=fetch(`audio/a${b}.json?v=${AV}`).then(r=>r.ok?r.json():{}).then(m=>(Object.assign(clipCache,m),m)).catch(()=>({}))}
 function fallbackSay(text){if(tts)tts.speak(text,{language:"ar",rate:.8}).then(()=>mark(null),()=>browserSay(text));else browserSay(text)}
 function playClip(d){player.src=d.startsWith("data:")?d:"data:audio/mp4;base64,"+d;player.onended=()=>mark(null);return player.play()}
 function say(key,b){
