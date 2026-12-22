@@ -981,7 +981,7 @@ function guide(){
   <div class="guide">${LETTERS.map(([a,ar,ja,ex])=>`<div class="g"><div class="ar">${esc(a)}</div><div><div>${esc(ja)}</div><div class="small">アラビア文字: ${esc(ar)} · 例: <span class="ar">${esc(ex)}</span></div></div></div>`).join("")}</div>
   <div class="notice">💡 チュニジア語には <b>merci, stylo, colle, rose, bravo</b> などフランス語がたくさん混ざっています。単語が出てこないときは、フランス語で言ってしまって大丈夫。ちゃんと通じます。</div>
   <div class="notice">カタカナの読みは、ローマ字から自動で作った<b>目安</b>です。3・7・9・5 などの音はカタカナでは正確に書けません。正しい音は 🔊 で確かめてください。</div>
-  <div class="notice">🔊 お手本の音声はコンピューターの声です。<b>標準アラビア語に近い発音</b>なので、チュニジアの人の話し方とは違うところがあります。目安として使い、本物の発音はチュニジアの方の話し方を真似してください。</div>
+  <div class="notice">🔊 お手本の音声は、Microsoft のチュニジア向けコンピューター音声（Reem）で作ったものです。チュニジアなまりですが、人の話し方とは違うところもあります。目安として使い、本物の発音はチュニジアの方の話し方を真似してください。</div>
   <div class="notice">🎙 録音した自分の声は、この画面を閉じると消えます。どこにも送られず、保存もされません。点数はつけません。お手本と聞き比べて、長さやリズムが似ているかを自分の耳で確かめましょう。</div>`;
 }
 
@@ -1011,7 +1011,7 @@ const SILENT="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAAB
 const player=new Audio(); let clipCache={};
 function loadBucket(b){return abuf[b]??=fetch(`audio/a${b}.json`).then(r=>r.ok?r.json():{}).then(m=>(Object.assign(clipCache,m),m)).catch(()=>({}))}
 function fallbackSay(text){if(tts)tts.speak(text,{language:"ar",rate:.8}).then(()=>mark(null),()=>browserSay(text));else browserSay(text)}
-function playClip(d){player.src="data:audio/mp4;base64,"+d;player.onended=()=>mark(null);return player.play()}
+function playClip(d){player.src=d.startsWith("data:")?d:"data:audio/mp4;base64,"+d;player.onended=()=>mark(null);return player.play()}
 function say(key,b){
   const text=AR[key]; if(!text)return; mark(b);
   const d=clipCache[text];
