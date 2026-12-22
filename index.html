@@ -30,8 +30,8 @@ header{background:var(--blueBg);color:#fff;padding:20px 16px 0}
 h1{font-size:clamp(28px,6vw,44px);line-height:1.1;margin:0 0 6px;font-weight:600}
 .sub{margin:0 0 16px;opacity:.9}
 .door{width:clamp(90px,22vw,150px);display:block}
-nav{display:flex;gap:4px;overflow-x:auto;margin-top:8px}
-nav button{flex:none;background:none;border:0;color:#fff;opacity:.8;padding:12px 14px;min-height:44px;border-radius:12px 12px 0 0}
+nav{display:flex;gap:0;overflow-x:auto;margin-top:8px}
+nav button{flex:1 0 auto;background:none;border:0;color:#fff;opacity:.8;padding:12px 8px;min-height:44px;border-radius:12px 12px 0 0}
 nav button[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1;font-weight:600}
 main{padding:20px 16px 48px}
 h2{font-size:24px;margin:8px 0 12px;line-height:1.2}
@@ -76,6 +76,7 @@ h2{font-size:24px;margin:8px 0 12px;line-height:1.2}
 .sheet .line{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .sheet .line .ar{font-size:26px;font-weight:700;color:var(--blue)}
 .guide{display:grid;gap:10px}
+.gr{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px}.gr h3{margin:0 0 6px;font-size:19px;color:var(--blue)}.gr p{margin:0 0 8px}.grx{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 0;border-top:1px dashed var(--line)}.grx .ar{font-weight:700;font-size:18px}
 .g{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}
 .g .ar{font-size:36px;font-weight:700;color:var(--blue);text-align:center}
 .notice{background:var(--pinkBg);border-radius:14px;padding:12px 16px;font-size:15px;margin-top:20px}
@@ -102,10 +103,11 @@ h2{font-size:24px;margin:8px 0 12px;line-height:1.2}
     </div>
     <nav aria-label="メニュー">
       <button data-v="home">今日</button>
-      <button data-v="units">場面別</button>
-      <button data-v="sheet">本番カンペ</button>
+      <button data-v="units">場面</button>
+      <button data-v="sheet">カンペ</button>
       <button data-v="verbs">動詞</button>
-      <button data-v="guide">文字と発音</button>
+      <button data-v="grammar">文法</button>
+      <button data-v="guide">発音</button>
     </nav>
   </div>
 </header>
@@ -698,6 +700,8 @@ const AR={
 "Mektoub! Hhh":"مكتوب! ههه",
 "3aychek!":"عيشك!","Saha!":"صحّة!","Yezzi!":"يزّي!","Ya5i chbik?":"ياخي شبيك؟","Ya3ni ...":"يعني ...","Fissa!":"فيسع!","Chwaya chwaya":"شويّة شويّة","Normal":"نورمال","Wallahi?":"والله؟","Bel 7a9?":"بالحقّ؟","Tfadhel":"تفضّل","3la rasi!":"على راسي!","Rabbi m3ak":"ربّي معاك","Bslama!":"بالسلامة!","Ya 7asra!":"يا حسرة!","Ma3lich, mektoub":"معليش، مكتوب","Behi behi":"بهي بهي",
 "Chnowa t7ebb tochrob?":"شنوّة تحبّ تشرب؟","3tini capucin, 3aychek":"عطيني كابوسان، عيشك","3tini direct":"عطيني ديراكت","N7ebb tey bel bondo9":"نحبّ تاي بالبندق","Bla sokkor, 3aychek":"بلا سكّر، عيشك","Chwaya sokkor":"شويّة سكّر","Dabbouza ma, 3aychek":"دبّوزة ماء، عيشك","Famma wifi?":"فمّا ويفي؟","Chnowa el code mta3 el wifi?":"شنوّة الكود متاع الويفي؟","Najjem n93ed hna?":"نجّم نقعد هنا؟","L'addition, 3aychek":"لاديسيون، عيشك","Tawla l jouj, 3aychek":"طاولة لجوج، عيشك","Najjem nchouf el menu?":"نجّم نشوف المنيو؟","Chnowa tnasa7ni?":"شنوّة تنصحني؟","Chnowa el spécialité mta3kom?":"شنوّة السبيسياليتي متاعكم؟","N7ebb couscous bel 7out":"نحبّ كسكسي بالحوت","Mouch 7ar barcha, 3aychek":"موش حارّ برشا، عيشك","Ma nekelch l7am":"ما ناكلش اللحم","Fih l7am?":"فيه اللحم؟","Bnin barcha!":"بنين برشا!","Chba3t, 3aychek":"شبعت، عيشك","Najjem n5alles bel carte?":"نجّم نخلّص بالكارت؟","Ya3tikom essa7a, kol chay kan behi":"يعطيكم الصحّة، كل شي كان بهي","9addech?":"قدّاش؟","Ghali barcha!":"غالي برشا!","Na99es chwaya?":"نقّص شويّة؟","Na3tik 20 dinar":"نعطيك عشرين دينار","Akher soum?":"آخر سوم؟","Behi, n5ou":"بهي، نخوه","Nchouf bark, 3aychek":"نشوف برك، عيشك","Famma lawn e5or?":"فمّا لون آخر؟","Famma 9yas akbar?":"فمّا قياس أكبر؟","Najjem nlabsou?":"نجّم نلبسو؟","3tini sachet, 3aychek":"عطيني ساشي، عيشك","Hedha cadeau":"هذا كادو",
+"N7ebb el couscous":"نحبّ الكسكسي","El 9ahwa behya":"القهوة بهيّة","esmi · esmek":"إسمي · إسمك","el carta mta3i":"الكارطة متاعي","Mouch ghali":"موش غالي","Nemchi · Mchit · Bech nemchi":"نمشي · مشيت · باش نمشي","Ekteb · Ektbou":"اكتب · اكتبو","Nekteb bel yabani":"نكتب بالياباني",
+"far7an → far7ana":"فرحان، فرحانة","behi → behya":"بهي، بهيّة","el werqa":"الورقة","3andi 5ou w o5t":"عندي خو وأخت",
 "Kifech fet nharek?":"كيفاش فات نهارك؟","Fet behi, el 7amdoulillah! W enti?":"فات بهي، الحمد لله! وإنتي؟","Chnowa bech ta3mel ba3d el 5edma?":"شنوّة باش تعمل بعد الخدمة؟","Bech nochrob tey bel bondo9 w nerta7":"باش نشرب تاي بالبوندق ونرتاح","Bon courage fil 5edma!":"بون كوراج في الخدمة!","Merci, w enti zeda!":"مرسي، وإنتي زادة!","Tmatta3!":"تمتّع!","Ya3tik essa7a!":"يعطيك الصحّة!",
 "Yalla nebdew":"يلّا نبداو","O93dou, brabi":"اقعدو، بربّي","Choufou haka":"شوفو هكّا","Esm3ou":"اسمعو","Hedha / Hedhi":"هذا، هذي","Kol wa7ed":"كل واحد","5oudhou wa7da":"خوذو وحدة","Lyoum bech na3mlou…":"اليوم باش نعملو","Ektbou esmkom":"اكتبو اسمكم","9oussou":"قصّو","Etwiw el werqa":"اطويو الورقة","Lass9ou hna":"لصّقو هنا","A5tarou el lawn":"اختارو اللون","Bechwaya":"بشويّة","Estannew chwaya":"استنّاو شويّة","3awdou":"عاودو","Kammlou":"كمّلو","Kammeltou?":"كمّلتو؟","A3tini":"أعطيني",
 "Behi!":"بهي!","Behi barcha!":"بهي برشا!","Hayel!":"هايل!","Bravo 3likom!":"برافو عليكم!","Mriguel!":"مريقل!","Ma3lich":"ماعليش","Mouch mochkla":"موش مشكلة","Ya3tikom essa7a":"يعطيكم الصحّة",
@@ -816,7 +820,8 @@ function go(v,u){view=v;unitId=u??null;render();scrollTo({top:0,behavior:"smooth
 function render(){
   const cur=view==="unit"?"units":view==="practice"?"home":view;
   document.querySelectorAll("nav button").forEach(b=>b.dataset.v===cur?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
-  ({home,units,unit,practice,sheet,guide,verbs})[view]();
+  document.querySelector(`nav [data-v="${cur}"]`)?.scrollIntoView({inline:"nearest",block:"nearest"});
+  ({home,units,unit,practice,sheet,guide,verbs,grammar})[view]();
 }
 
 function home(){
@@ -940,6 +945,12 @@ function verbQuiz(){
   else{const nx=ok=>{if(ok)vq.ok++;vq.i++;vq.shown=false;verbQuiz()};$("#vqYes").addEventListener("click",()=>nx(true));$("#vqNo").addEventListener("click",()=>nx(false))}
 }
 
+const GRAMMAR=[["1. 語順はフランス語と同じ", "「私は・食べる・クスクスを」の順番です。日本語とは逆に、<b>動詞が先</b>に来ます。", [["N7ebb el couscous", "私はクスクスが好き（好き・クスクスを）"], ["N9arri el yabani", "日本語を教えています（教える・日本語を）"]]], ["2.「です」はいらない", "「私は日本人です」は「私・日本人」だけでOK。<b>です・だ にあたる言葉はありません。</b>", [["Ena yabaniya", "私は日本人です（私・日本人）"], ["El 9ahwa behya", "コーヒーがおいしい（コーヒー・おいしい）"]]], ["3. 質問は語尾を上げるだけ", "ふつうの文の最後を<b>上げて言う</b>と質問になります。語順はそのまま。", [["Enti yabaniya?", "日本人ですか？"]]], ["4. 私・あなた・彼…", "<b>ena</b> 私 · <b>enti</b> あなた（男女同じ） · <b>howa</b> 彼 · <b>hiya</b> 彼女 · <b>a7na</b> 私たち · <b>intouma</b> あなたたち · <b>houma</b> 彼ら。<br>動詞の形で誰のことか分かるので、ふだんは<b>省略</b>してOK。", []], ["5. 女性形は -a をつける", "形容詞や「〜な人」は、女性なら<b>最後に a</b> をつけます。エリさんが自分のことを言うときは女性形です。", [["far7an → far7ana", "嬉しい（男 → 女）"], ["behi → behya", "いい・きれい（男 → 女）"]]], ["6.「の」は語尾でつける", "「私の〜」は単語の最後に <b>-i</b>、「あなたの〜」は <b>-ek</b>。長い単語やフランス語には <b>mta3</b>（〜の）を使います。", [["esmi · esmek", "私の名前 · あなたの名前"], ["el carta mta3i", "私のカード"]]], ["7.「ない」は ma … ch ではさむ", "動詞を <b>ma</b> と <b>ch</b> ではさみます（フランス語の ne … pas と同じ考え方）。動詞以外（形容詞など）は <b>mouch</b> を前に置きます。", [["Ma na3rafch", "知りません（ma ＋ na3raf ＋ ch）"], ["Mouch ghali", "高くない"]]], ["8. 動詞の時制", "<b>現在</b> n-（私）t-（あなた）y-（彼）で始まる形。<b>過去</b> 最後が -t（私・あなた）。<b>未来</b> bech ＋ 現在形。<b>進行形</b> 9a3ed/9a3da ＋ 現在形。くわしくは「動詞」タブで。", [["Nemchi · Mchit · Bech nemchi", "行く · 行った · 行くつもり"]]], ["9. 頼むとき（〜して）", "1人には動詞の形そのまま、<b>みんなには -ou</b> をつけます。ワークショップでは -ou の形をよく使います。", [["Ekteb · Ektbou", "書いて（1人に · みんなに）"]]], ["10. el は「その」", "名詞の前の <b>el</b> はフランス語の le / la にあたります。ch・t・s・n などの前では音がくっついて <b>ech-, et-, es-</b> のように聞こえます。", [["el werqa", "その紙"]]], ["11.「ある」と「持っている」", "<b>famma</b> = 〜がある・いる（il y a）。<b>3andi</b> = 私は〜を持っている（j'ai）。否定は <b>ma famma-ch</b> · <b>ma 3andi-ch</b>。", [["Famma wifi?", "Wi-Fiはある？"], ["3andi 5ou w o5t", "兄弟と姉妹がいます"]]], ["12. よく使う小さな言葉", "<b>fi</b> 〜で・〜に · <b>l</b> 〜へ · <b>men</b> 〜から · <b>m3a</b> 〜と · <b>b</b> 〜で（道具・言語） · <b>3la</b> 〜の上に・〜について · <b>w</b> そして · <b>walla</b> または · <b>ama</b> でも", [["Nekteb bel yabani", "日本語で書く（b ＋ el = bel）"]]]];
+function grammar(){
+  app.innerHTML=`<h2>かんたん文法</h2><p>まずはこの12個だけで大丈夫。全部覚えなくても、フレーズを練習するうちに自然に分かってきます。</p>
+  ${GRAMMAR.map(([t,e,ex])=>`<section class="gr"><h3>${esc(t)}</h3><p>${e}</p>${ex.map(([tn,ja])=>`<div class="grx"><span class="ar">${esc(tn)}</span>${sp(tn)}<span class="small">${esc(ja)}</span></div>`).join("")}</section>`).join("")}
+  <div class="notice">⚠ これは Claude がまとめた目安です。地域や人によって言い方が違うこともあります。</div>`;
+}
 function guide(){
   app.innerHTML=`<h2>数字の文字と発音</h2><p>チュニジアの人はスマホでアラビア語をローマ字で書くとき、日本語にない音を<b>数字</b>で表します。フランス語がわかるエリさんなら、<b>gh</b> と <b>ch</b> はもう大丈夫です。</p>
   <div class="guide">${LETTERS.map(([a,ar,ja,ex])=>`<div class="g"><div class="ar">${esc(a)}</div><div><div>${esc(ja)}</div><div class="small">アラビア文字: ${esc(ar)} · 例: <span class="ar">${esc(ex)}</span></div></div></div>`).join("")}</div>
